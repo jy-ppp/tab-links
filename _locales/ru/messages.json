@@ -1,0 +1,70 @@
+{
+  "extensionName": { "message": "Ссылки вкладок – Копирование URL и открытие ссылок списком" },
+  "extensionShortName": { "message": "URL вкладок" },
+  "extensionDescription": { "message": "Одно расширение с открытым кодом копирует URL вкладок и открывает ссылки списком, не читая буфер обмена и не обращаясь к сети." },
+  "commandCopySelected": { "message": "Копировать ссылки выбранных вкладок" },
+  "commandCopyWindow": { "message": "Копировать ссылки вкладок текущего окна" },
+  "commandCopyAll": { "message": "Копировать ссылки вкладок всех окон" },
+  "commandOpenPopup": { "message": "Открыть панель «Ссылки вкладок»" },
+  "copyHeading": { "message": "Копировать ссылки вкладок" },
+  "tabMenuSelected": { "message": "Копировать URL выбранных вкладок" },
+  "copyTitle": { "message": "Скопируйте ссылки." },
+  "copyHint": { "message": "Выберите группу." },
+  "scopeSelected": { "message": "Выбранные вкладки" },
+  "scopeWindow": { "message": "Текущее окно" },
+  "scopeAll": { "message": "Все окна" },
+  "copySelectedLabel": {
+    "message": "Выбранные вкладки: копировать ссылки ($COUNT$)",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "copyWindowLabel": {
+    "message": "Текущее окно: копировать ссылки вкладок ($COUNT$)",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "copyAllLabel": {
+    "message": "Все окна: копировать ссылки вкладок ($COUNT$)",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "menuSelected": {
+    "message": "Выбранные вкладки ($COUNT$)",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "openTitle": { "message": "Откройте ссылки." },
+  "openHint": { "message": "По одной на строку." },
+  "urlLabel": { "message": "Ссылки для открытия" },
+  "urlPlaceholder": { "message": "Вставьте ссылки или текст со ссылками" },
+  "linksFound": {
+    "message": "Найдено ссылок: $COUNT$",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "openInNewWindow": { "message": "Открыть в новом окне" },
+  "openAll": { "message": "Открыть все" },
+  "copiedLinks": {
+    "message": "Скопировано: $COUNT$",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "tabListError": { "message": "Не удалось получить список вкладок" },
+  "copyError": { "message": "Не удалось скопировать ссылки" },
+  "openingLinks": { "message": "Открываем ссылки…" },
+  "openResult": {
+    "message": "Открыто: $OPENED$ · Пропущено: $SKIPPED$",
+    "placeholders": {
+      "OPENED": { "content": "$1" },
+      "SKIPPED": { "content": "$2" }
+    }
+  },
+  "openError": { "message": "Не удалось получить результат" },
+  "clipboardJustification": { "message": "Копирование ссылок вкладок через контекстное меню или сочетания клавиш." }
+}

@@ -1,0 +1,70 @@
+{
+  "extensionName": { "message": "Liens des onglets – Copier les URL et ouvrir des liens en lot" },
+  "extensionShortName": { "message": "URL d’onglet" },
+  "extensionDescription": { "message": "Une extension open source qui copie les URL d’onglets et ouvre des liens en lot, sans lire le presse-papiers ni se connecter." },
+  "commandCopySelected": { "message": "Copier les liens des onglets sélectionnés" },
+  "commandCopyWindow": { "message": "Copier les liens des onglets de la fenêtre actuelle" },
+  "commandCopyAll": { "message": "Copier les liens des onglets de toutes les fenêtres" },
+  "commandOpenPopup": { "message": "Ouvrir le panneau Liens des onglets" },
+  "copyHeading": { "message": "Copier les liens des onglets" },
+  "tabMenuSelected": { "message": "Copier les URL des onglets sélectionnés" },
+  "copyTitle": { "message": "Copiez des liens." },
+  "copyHint": { "message": "Choisissez un groupe." },
+  "scopeSelected": { "message": "Onglets sélectionnés" },
+  "scopeWindow": { "message": "Fenêtre actuelle" },
+  "scopeAll": { "message": "Toutes les fenêtres" },
+  "copySelectedLabel": {
+    "message": "Onglets sélectionnés : copier $COUNT$ liens",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "copyWindowLabel": {
+    "message": "Fenêtre actuelle : copier $COUNT$ liens d’onglets",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "copyAllLabel": {
+    "message": "Toutes les fenêtres : copier $COUNT$ liens d’onglets",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "menuSelected": {
+    "message": "Onglets sélectionnés ($COUNT$)",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "openTitle": { "message": "Ouvrez des liens." },
+  "openHint": { "message": "Un par ligne." },
+  "urlLabel": { "message": "Liens à ouvrir" },
+  "urlPlaceholder": { "message": "Collez des liens ou du texte qui en contient" },
+  "linksFound": {
+    "message": "Liens trouvés : $COUNT$",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "openInNewWindow": { "message": "Ouvrir dans une nouvelle fenêtre" },
+  "openAll": { "message": "Tout ouvrir" },
+  "copiedLinks": {
+    "message": "Liens copiés : $COUNT$",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "tabListError": { "message": "Impossible de récupérer la liste des onglets" },
+  "copyError": { "message": "Impossible de copier les liens" },
+  "openingLinks": { "message": "Ouverture des liens…" },
+  "openResult": {
+    "message": "Ouverts : $OPENED$ · Ignorés : $SKIPPED$",
+    "placeholders": {
+      "OPENED": { "content": "$1" },
+      "SKIPPED": { "content": "$2" }
+    }
+  },
+  "openError": { "message": "Impossible de récupérer le résultat" },
+  "clipboardJustification": { "message": "Copier les liens des onglets via le menu contextuel ou les raccourcis clavier." }
+}

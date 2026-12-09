@@ -1,0 +1,70 @@
+{
+  "extensionName": { "message": "分頁連結 – 批次複製與開啟網址" },
+  "extensionShortName": { "message": "分頁連結" },
+  "extensionDescription": { "message": "一個開放原始碼的擴充功能就能批次複製分頁連結和開啟多個網址，不讀取剪貼簿，擴充功能本身不連線。" },
+  "commandCopySelected": { "message": "複製所選分頁的連結" },
+  "commandCopyWindow": { "message": "複製目前視窗的所有分頁連結" },
+  "commandCopyAll": { "message": "複製所有視窗的分頁連結" },
+  "commandOpenPopup": { "message": "開啟分頁連結面板" },
+  "copyHeading": { "message": "複製分頁連結" },
+  "tabMenuSelected": { "message": "複製選取的分頁" },
+  "copyTitle": { "message": "複製連結。" },
+  "copyHint": { "message": "選擇範圍。" },
+  "scopeSelected": { "message": "選取的分頁" },
+  "scopeWindow": { "message": "目前視窗" },
+  "scopeAll": { "message": "所有視窗" },
+  "copySelectedLabel": {
+    "message": "選取的分頁：複製 $COUNT$ 個連結",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "copyWindowLabel": {
+    "message": "目前視窗：複製 $COUNT$ 個分頁連結",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "copyAllLabel": {
+    "message": "所有視窗：複製 $COUNT$ 個分頁連結",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "menuSelected": {
+    "message": "選取的分頁（$COUNT$）",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "openTitle": { "message": "開啟連結。" },
+  "openHint": { "message": "每行一個。" },
+  "urlLabel": { "message": "要開啟的連結" },
+  "urlPlaceholder": { "message": "貼上連結或含有連結的文字" },
+  "linksFound": {
+    "message": "找到 $COUNT$ 個連結",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "openInNewWindow": { "message": "在新視窗開啟" },
+  "openAll": { "message": "全部開啟" },
+  "copiedLinks": {
+    "message": "已複製 $COUNT$ 個連結",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "tabListError": { "message": "無法取得分頁清單" },
+  "copyError": { "message": "無法複製連結" },
+  "openingLinks": { "message": "正在開啟…" },
+  "openResult": {
+    "message": "已開啟 $OPENED$ 個，略過 $SKIPPED$ 個",
+    "placeholders": {
+      "OPENED": { "content": "$1" },
+      "SKIPPED": { "content": "$2" }
+    }
+  },
+  "openError": { "message": "未收到開啟結果" },
+  "clipboardJustification": { "message": "從右鍵選單或使用快速鍵複製分頁連結。" }
+}

@@ -1,0 +1,70 @@
+{
+  "extensionName": { "message": "标签链接 – 批量复制与打开网址" },
+  "extensionShortName": { "message": "标签链接" },
+  "extensionDescription": { "message": "一个开源扩展即可批量复制标签页链接和打开多个网址，不读取剪贴板，扩展本身不联网。" },
+  "commandCopySelected": { "message": "复制选中的标签链接" },
+  "commandCopyWindow": { "message": "复制当前窗口的全部标签链接" },
+  "commandCopyAll": { "message": "复制所有窗口的全部标签链接" },
+  "commandOpenPopup": { "message": "打开标签链接弹窗" },
+  "copyHeading": { "message": "复制标签链接" },
+  "tabMenuSelected": { "message": "复制选中的标签页" },
+  "copyTitle": { "message": "复制链接。" },
+  "copyHint": { "message": "选一个范围。" },
+  "scopeSelected": { "message": "选中的标签页" },
+  "scopeWindow": { "message": "当前窗口" },
+  "scopeAll": { "message": "所有窗口" },
+  "copySelectedLabel": {
+    "message": "选中的标签页：复制 $COUNT$ 条链接",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "copyWindowLabel": {
+    "message": "当前窗口：复制 $COUNT$ 条标签链接",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "copyAllLabel": {
+    "message": "所有窗口：复制 $COUNT$ 条标签链接",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "menuSelected": {
+    "message": "选中的标签页（$COUNT$）",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "openTitle": { "message": "打开链接。" },
+  "openHint": { "message": "每行一个。" },
+  "urlLabel": { "message": "要打开的链接" },
+  "urlPlaceholder": { "message": "粘贴链接或包含链接的文本" },
+  "linksFound": {
+    "message": "识别到 $COUNT$ 个链接",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "openInNewWindow": { "message": "在新窗口打开" },
+  "openAll": { "message": "全部打开" },
+  "copiedLinks": {
+    "message": "已复制 $COUNT$ 条链接",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "tabListError": { "message": "无法获取标签页列表" },
+  "copyError": { "message": "复制失败" },
+  "openingLinks": { "message": "正在打开…" },
+  "openResult": {
+    "message": "已打开 $OPENED$ 个，跳过 $SKIPPED$ 个",
+    "placeholders": {
+      "OPENED": { "content": "$1" },
+      "SKIPPED": { "content": "$2" }
+    }
+  },
+  "openError": { "message": "未收到打开结果" },
+  "clipboardJustification": { "message": "从右键菜单或快捷键复制标签链接。" }
+}

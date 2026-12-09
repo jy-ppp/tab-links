@@ -1,0 +1,86 @@
+{
+  "extensionName": { "message": "Linki kart – kopiowanie adresów kart i otwieranie wielu linków" },
+  "extensionShortName": { "message": "Linki kart" },
+  "extensionDescription": { "message": "Rozszerzenie open source kopiuje adresy kart i otwiera wiele linków naraz, bez odczytu schowka i bez połączeń sieciowych." },
+  "commandCopySelected": { "message": "Kopiuj linki z zaznaczonych kart" },
+  "commandCopyWindow": { "message": "Kopiuj linki kart z bieżącego okna" },
+  "commandCopyAll": { "message": "Kopiuj linki kart ze wszystkich okien" },
+  "commandOpenPopup": { "message": "Otwórz panel Linki kart" },
+  "copyHeading": { "message": "Kopiuj linki kart" },
+  "tabMenuSelected": { "message": "Kopiuj adresy zaznaczonych kart" },
+  "copyTitle": { "message": "Kopiuj linki." },
+  "copyHint": { "message": "Wybierz zakres." },
+  "scopeSelected": { "message": "Zaznaczone karty" },
+  "scopeWindow": { "message": "Bieżące okno" },
+  "scopeAll": { "message": "Wszystkie okna" },
+  "copySelectedLabel": {
+    "message": "Zaznaczone karty: kopiuj linki ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "copyWindowLabel": {
+    "message": "Bieżące okno: kopiuj linki kart ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "copyAllLabel": {
+    "message": "Wszystkie okna: kopiuj linki kart ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSelected": {
+    "message": "Zaznaczone karty ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "openTitle": { "message": "Otwórz linki." },
+  "openHint": { "message": "Po jednym w wierszu." },
+  "urlLabel": { "message": "Linki do otwarcia" },
+  "urlPlaceholder": { "message": "Wklej linki lub tekst z linkami" },
+  "linksFound": {
+    "message": "Liczba linków: $COUNT$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "openInNewWindow": { "message": "Otwórz w nowym oknie" },
+  "openAll": { "message": "Otwórz wszystkie" },
+  "copiedLinks": {
+    "message": "Skopiowano: $COUNT$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabListError": { "message": "Nie udało się pobrać listy kart" },
+  "copyError": { "message": "Nie udało się skopiować linków" },
+  "openingLinks": { "message": "Otwieranie linków…" },
+  "openResult": {
+    "message": "Otwarto: $OPENED$ · Pominięto: $SKIPPED$",
+    "placeholders": {
+      "OPENED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "openError": { "message": "Nie udało się pobrać wyniku" },
+  "clipboardJustification": { "message": "Kopiowanie linków kart z menu kontekstowego lub za pomocą skrótów klawiszowych." }
+}

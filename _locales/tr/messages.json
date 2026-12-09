@@ -1,0 +1,86 @@
+{
+  "extensionName": { "message": "Sekme Linki – Sekme URL’lerini kopyala ve bağlantıları topluca aç" },
+  "extensionShortName": { "message": "Sekme Linki" },
+  "extensionDescription": { "message": "Sekme URL’lerini kopyalayıp bağlantıları topluca açan bu açık kaynaklı uzantı panoyu okumaz, ağ isteği göndermez." },
+  "commandCopySelected": { "message": "Seçili sekmelerin bağlantılarını kopyala" },
+  "commandCopyWindow": { "message": "Geçerli penceredeki sekme bağlantılarını kopyala" },
+  "commandCopyAll": { "message": "Tüm pencerelerdeki sekme bağlantılarını kopyala" },
+  "commandOpenPopup": { "message": "Sekme Linki panelini aç" },
+  "copyHeading": { "message": "Sekme bağlantılarını kopyala" },
+  "tabMenuSelected": { "message": "Seçili sekmelerin URL’lerini kopyala" },
+  "copyTitle": { "message": "Bağlantıları kopyalayın." },
+  "copyHint": { "message": "Kapsamı seçin." },
+  "scopeSelected": { "message": "Seçili sekmeler" },
+  "scopeWindow": { "message": "Geçerli pencere" },
+  "scopeAll": { "message": "Tüm pencereler" },
+  "copySelectedLabel": {
+    "message": "Seçili sekmeler: $COUNT$ bağlantıyı kopyala",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "copyWindowLabel": {
+    "message": "Geçerli pencere: $COUNT$ sekme bağlantısını kopyala",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "copyAllLabel": {
+    "message": "Tüm pencereler: $COUNT$ sekme bağlantısını kopyala",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSelected": {
+    "message": "Seçili sekmeler ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "openTitle": { "message": "Bağlantıları açın." },
+  "openHint": { "message": "Her satıra bir adres." },
+  "urlLabel": { "message": "Açılacak bağlantılar" },
+  "urlPlaceholder": { "message": "Bağlantıları veya bağlantı içeren metni yapıştırın" },
+  "linksFound": {
+    "message": "Bulunan bağlantı: $COUNT$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "openInNewWindow": { "message": "Yeni pencerede aç" },
+  "openAll": { "message": "Tümünü aç" },
+  "copiedLinks": {
+    "message": "Kopyalanan bağlantı: $COUNT$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabListError": { "message": "Sekme listesi alınamadı" },
+  "copyError": { "message": "Bağlantılar kopyalanamadı" },
+  "openingLinks": { "message": "Bağlantılar açılıyor…" },
+  "openResult": {
+    "message": "Açılan: $OPENED$ · Atlanan: $SKIPPED$",
+    "placeholders": {
+      "OPENED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "openError": { "message": "Sonuç alınamadı" },
+  "clipboardJustification": { "message": "Sağ tıklama menüsü veya klavye kısayollarıyla sekme bağlantılarını kopyalamak için." }
+}

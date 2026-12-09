@@ -1,0 +1,70 @@
+{
+  "extensionName": { "message": "タブのリンク – URL の一括コピーと一括オープン" },
+  "extensionShortName": { "message": "タブのリンク" },
+  "extensionDescription": { "message": "タブのURLをまとめてコピーし、複数のリンクを一括で開くオープンソースの拡張機能で、クリップボードの読み取りやネット通信は行いません。" },
+  "commandCopySelected": { "message": "選択中のタブのリンクをコピー" },
+  "commandCopyWindow": { "message": "現在のウィンドウのタブのリンクをコピー" },
+  "commandCopyAll": { "message": "すべてのウィンドウのタブのリンクをコピー" },
+  "commandOpenPopup": { "message": "タブのリンクのポップアップを開く" },
+  "copyHeading": { "message": "タブのリンクをコピー" },
+  "tabMenuSelected": { "message": "選択したタブのURLをコピー" },
+  "copyTitle": { "message": "リンクをコピー。" },
+  "copyHint": { "message": "範囲を選択。" },
+  "scopeSelected": { "message": "選択中のタブ" },
+  "scopeWindow": { "message": "現在のウィンドウ" },
+  "scopeAll": { "message": "すべてのウィンドウ" },
+  "copySelectedLabel": {
+    "message": "選択中のタブ：リンクを $COUNT$ 件コピー",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "copyWindowLabel": {
+    "message": "現在のウィンドウ：タブのリンクを $COUNT$ 件コピー",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "copyAllLabel": {
+    "message": "すべてのウィンドウ：タブのリンクを $COUNT$ 件コピー",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "menuSelected": {
+    "message": "選択中のタブ（$COUNT$）",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "openTitle": { "message": "リンクを開く。" },
+  "openHint": { "message": "1 行に 1 件。" },
+  "urlLabel": { "message": "開くリンク" },
+  "urlPlaceholder": { "message": "リンクやリンクを含むテキストを貼り付け" },
+  "linksFound": {
+    "message": "見つかったリンク：$COUNT$ 件",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "openInNewWindow": { "message": "新しいウィンドウで開く" },
+  "openAll": { "message": "すべて開く" },
+  "copiedLinks": {
+    "message": "$COUNT$ 件のリンクをコピーしました",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "tabListError": { "message": "タブ一覧を取得できませんでした" },
+  "copyError": { "message": "リンクをコピーできませんでした" },
+  "openingLinks": { "message": "リンクを開いています…" },
+  "openResult": {
+    "message": "開いたリンク：$OPENED$ 件 · スキップ：$SKIPPED$ 件",
+    "placeholders": {
+      "OPENED": { "content": "$1" },
+      "SKIPPED": { "content": "$2" }
+    }
+  },
+  "openError": { "message": "結果を取得できませんでした" },
+  "clipboardJustification": { "message": "右クリックメニューやショートカットキーでタブのリンクをコピーします。" }
+}

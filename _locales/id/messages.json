@@ -1,0 +1,86 @@
+{
+  "extensionName": { "message": "Tautan Tab – Salin URL Tab dan Buka Banyak Tautan" },
+  "extensionShortName": { "message": "Tautan Tab" },
+  "extensionDescription": { "message": "Satu ekstensi sumber terbuka untuk menyalin URL tab dan membuka banyak tautan tanpa membaca papan klip atau mengakses jaringan." },
+  "commandCopySelected": { "message": "Salin tautan tab yang dipilih" },
+  "commandCopyWindow": { "message": "Salin tautan tab di jendela ini" },
+  "commandCopyAll": { "message": "Salin tautan tab di semua jendela" },
+  "commandOpenPopup": { "message": "Buka panel Tautan Tab" },
+  "copyHeading": { "message": "Salin tautan tab" },
+  "tabMenuSelected": { "message": "Salin URL tab yang dipilih" },
+  "copyTitle": { "message": "Salin tautan." },
+  "copyHint": { "message": "Pilih cakupan." },
+  "scopeSelected": { "message": "Tab yang dipilih" },
+  "scopeWindow": { "message": "Jendela ini" },
+  "scopeAll": { "message": "Semua jendela" },
+  "copySelectedLabel": {
+    "message": "Tab yang dipilih: salin $COUNT$ tautan",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "copyWindowLabel": {
+    "message": "Jendela ini: salin $COUNT$ tautan tab",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "copyAllLabel": {
+    "message": "Semua jendela: salin $COUNT$ tautan tab",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSelected": {
+    "message": "Tab yang dipilih ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "openTitle": { "message": "Buka tautan." },
+  "openHint": { "message": "Satu per baris." },
+  "urlLabel": { "message": "Tautan yang akan dibuka" },
+  "urlPlaceholder": { "message": "Tempel tautan atau teks berisi tautan" },
+  "linksFound": {
+    "message": "Tautan ditemukan: $COUNT$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "openInNewWindow": { "message": "Buka di jendela baru" },
+  "openAll": { "message": "Buka semua" },
+  "copiedLinks": {
+    "message": "Disalin: $COUNT$ tautan",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabListError": { "message": "Daftar tab tidak dapat dimuat" },
+  "copyError": { "message": "Tautan tidak dapat disalin" },
+  "openingLinks": { "message": "Membuka tautan…" },
+  "openResult": {
+    "message": "Dibuka: $OPENED$ · Dilewati: $SKIPPED$",
+    "placeholders": {
+      "OPENED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "openError": { "message": "Hasil tidak tersedia" },
+  "clipboardJustification": { "message": "Menyalin tautan tab melalui menu klik kanan atau pintasan keyboard." }
+}

@@ -1,0 +1,70 @@
+{
+  "extensionName": { "message": "Tab Links – Copy Tab URLs & Open Multiple Links" },
+  "extensionShortName": { "message": "Tab Links" },
+  "extensionDescription": { "message": "One open-source extension to copy tab URLs and open links in bulk, with no clipboard reads or network requests." },
+  "commandCopySelected": { "message": "Copy links from selected tabs" },
+  "commandCopyWindow": { "message": "Copy tab links in the current window" },
+  "commandCopyAll": { "message": "Copy tab links in all windows" },
+  "commandOpenPopup": { "message": "Open the Tab Links popup" },
+  "copyHeading": { "message": "Copy tab links" },
+  "tabMenuSelected": { "message": "Copy selected tab URLs" },
+  "copyTitle": { "message": "Copy links." },
+  "copyHint": { "message": "Choose a scope." },
+  "scopeSelected": { "message": "Selected tabs" },
+  "scopeWindow": { "message": "Current window" },
+  "scopeAll": { "message": "All windows" },
+  "copySelectedLabel": {
+    "message": "Selected tabs: copy $COUNT$ links",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "copyWindowLabel": {
+    "message": "Current window: copy $COUNT$ tab links",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "copyAllLabel": {
+    "message": "All windows: copy $COUNT$ tab links",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "menuSelected": {
+    "message": "Selected tabs ($COUNT$)",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "openTitle": { "message": "Open links." },
+  "openHint": { "message": "One per line." },
+  "urlLabel": { "message": "Links to open" },
+  "urlPlaceholder": { "message": "Paste links or text containing links" },
+  "linksFound": {
+    "message": "Links found: $COUNT$",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "openInNewWindow": { "message": "Open in a new window" },
+  "openAll": { "message": "Open all" },
+  "copiedLinks": {
+    "message": "Copied: $COUNT$",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "tabListError": { "message": "Couldn't get the tab list" },
+  "copyError": { "message": "Couldn't copy links" },
+  "openingLinks": { "message": "Opening links…" },
+  "openResult": {
+    "message": "Opened: $OPENED$ · Skipped: $SKIPPED$",
+    "placeholders": {
+      "OPENED": { "content": "$1" },
+      "SKIPPED": { "content": "$2" }
+    }
+  },
+  "openError": { "message": "Couldn't get the result" },
+  "clipboardJustification": { "message": "Copy tab links from the context menu or keyboard shortcuts." }
+}

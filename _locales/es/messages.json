@@ -1,0 +1,70 @@
+{
+  "extensionName": { "message": "Enlaces de pestañas – Copiar URLs y abrir varios enlaces" },
+  "extensionShortName": { "message": "Enlaces" },
+  "extensionDescription": { "message": "Una extensión de código abierto para copiar URL de pestañas y abrir enlaces en lote, sin leer el portapapeles ni usar la red." },
+  "commandCopySelected": { "message": "Copiar enlaces de las pestañas seleccionadas" },
+  "commandCopyWindow": { "message": "Copiar enlaces de las pestañas de la ventana actual" },
+  "commandCopyAll": { "message": "Copiar enlaces de las pestañas de todas las ventanas" },
+  "commandOpenPopup": { "message": "Abrir el panel de Enlaces de pestañas" },
+  "copyHeading": { "message": "Copiar enlaces de pestañas" },
+  "tabMenuSelected": { "message": "Copiar URL de las pestañas seleccionadas" },
+  "copyTitle": { "message": "Copia enlaces." },
+  "copyHint": { "message": "Elige un grupo." },
+  "scopeSelected": { "message": "Pestañas seleccionadas" },
+  "scopeWindow": { "message": "Ventana actual" },
+  "scopeAll": { "message": "Todas las ventanas" },
+  "copySelectedLabel": {
+    "message": "Pestañas seleccionadas: copiar $COUNT$ enlaces",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "copyWindowLabel": {
+    "message": "Ventana actual: copiar $COUNT$ enlaces de pestañas",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "copyAllLabel": {
+    "message": "Todas las ventanas: copiar $COUNT$ enlaces de pestañas",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "menuSelected": {
+    "message": "Pestañas seleccionadas ($COUNT$)",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "openTitle": { "message": "Abre enlaces." },
+  "openHint": { "message": "Uno por línea." },
+  "urlLabel": { "message": "Enlaces que quieres abrir" },
+  "urlPlaceholder": { "message": "Pega enlaces o texto que los contenga" },
+  "linksFound": {
+    "message": "Enlaces encontrados: $COUNT$",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "openInNewWindow": { "message": "Abrir en una ventana nueva" },
+  "openAll": { "message": "Abrir todo" },
+  "copiedLinks": {
+    "message": "Copiados: $COUNT$",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "tabListError": { "message": "No se pudo obtener la lista de pestañas" },
+  "copyError": { "message": "No se pudieron copiar los enlaces" },
+  "openingLinks": { "message": "Abriendo enlaces…" },
+  "openResult": {
+    "message": "Abiertos: $OPENED$ · Omitidos: $SKIPPED$",
+    "placeholders": {
+      "OPENED": { "content": "$1" },
+      "SKIPPED": { "content": "$2" }
+    }
+  },
+  "openError": { "message": "No se pudo obtener el resultado" },
+  "clipboardJustification": { "message": "Copia los enlaces de las pestañas desde el menú contextual o con atajos de teclado." }
+}

@@ -1,0 +1,70 @@
+{
+  "extensionName": { "message": "Links das abas – Copiar URLs e abrir vários links" },
+  "extensionShortName": { "message": "URLs de abas" },
+  "extensionDescription": { "message": "Uma extensão de código aberto para copiar URLs de abas e abrir links em lote, sem ler a área de transferência nem acessar a rede." },
+  "commandCopySelected": { "message": "Copiar links das abas selecionadas" },
+  "commandCopyWindow": { "message": "Copiar links das abas da janela atual" },
+  "commandCopyAll": { "message": "Copiar links das abas de todas as janelas" },
+  "commandOpenPopup": { "message": "Abrir o painel Links das abas" },
+  "copyHeading": { "message": "Copiar links das abas" },
+  "tabMenuSelected": { "message": "Copiar URLs das abas selecionadas" },
+  "copyTitle": { "message": "Copie links." },
+  "copyHint": { "message": "Escolha um grupo." },
+  "scopeSelected": { "message": "Abas selecionadas" },
+  "scopeWindow": { "message": "Janela atual" },
+  "scopeAll": { "message": "Todas as janelas" },
+  "copySelectedLabel": {
+    "message": "Abas selecionadas: copiar $COUNT$ links",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "copyWindowLabel": {
+    "message": "Janela atual: copiar $COUNT$ links das abas",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "copyAllLabel": {
+    "message": "Todas as janelas: copiar $COUNT$ links das abas",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "menuSelected": {
+    "message": "Abas selecionadas ($COUNT$)",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "openTitle": { "message": "Abra links." },
+  "openHint": { "message": "Um por linha." },
+  "urlLabel": { "message": "Links para abrir" },
+  "urlPlaceholder": { "message": "Cole links ou um texto com links" },
+  "linksFound": {
+    "message": "Links encontrados: $COUNT$",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "openInNewWindow": { "message": "Abrir em nova janela" },
+  "openAll": { "message": "Abrir todos" },
+  "copiedLinks": {
+    "message": "Copiados: $COUNT$",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "tabListError": { "message": "Não foi possível obter a lista de abas" },
+  "copyError": { "message": "Não foi possível copiar os links" },
+  "openingLinks": { "message": "Abrindo links…" },
+  "openResult": {
+    "message": "Abertos: $OPENED$ · Ignorados: $SKIPPED$",
+    "placeholders": {
+      "OPENED": { "content": "$1" },
+      "SKIPPED": { "content": "$2" }
+    }
+  },
+  "openError": { "message": "Não foi possível obter o resultado" },
+  "clipboardJustification": { "message": "Copiar links das abas pelo menu de contexto ou por atalhos de teclado." }
+}

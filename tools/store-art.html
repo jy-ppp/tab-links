@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tab Links</title>
+  <style>
+    :root {
+      --ground: #f5f5f7;
+      --card: #fff;
+      --ink: #1d1d1f;
+      --muted: #515154;
+      --blue: #0066cc;
+      --tint: #e8f2ff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--ground);
+      color-scheme: light;
+    }
+
+    :lang(zh) { font-family: "PingFang SC", "Microsoft YaHei", -apple-system, system-ui, sans-serif; }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+
+    .art {
+      width: 100vw;
+      height: 100vh;
+      padding: 64px 72px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 500px;
+      align-items: center;
+      gap: 56px;
+    }
+
+    .copy { display: grid; justify-items: start; gap: 24px; }
+    .copy > * { margin: 0; }
+    h1 { font-size: 68px; line-height: 1.08; letter-spacing: -.045em; font-weight: 750; white-space: pre-line; }
+    :lang(zh) h1 { letter-spacing: -.035em; }
+    p { font-size: 30px; line-height: 1.38; color: var(--muted); }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 28px;
+      line-height: 1.2;
+      margin-inline-start: -8px;
+    }
+
+    .brand img { width: 56px; height: 56px; }
+
+    .panel {
+      display: grid;
+      place-items: center;
+      min-height: 640px;
+      border-radius: 36px;
+      background: var(--tint);
+    }
+
+    .panel.dark { background: #e2eeff; }
+
+    .popup-frame {
+      overflow: hidden;
+      border-radius: 23px;
+      box-shadow: 0 18px 42px rgba(28, 61, 108, .17);
+      background: var(--ground);
+    }
+
+    iframe {
+      display: block;
+      width: 360px;
+      border: 0;
+      transform: scale(1.22);
+      transform-origin: top left;
+    }
+
+    .menu {
+      align-self: stretch;
+      padding: 18px 24px;
+      border: 1px solid #d5deec;
+      border-radius: 16px;
+      background: var(--card);
+    }
+
+    .menu strong, .menu div, .menu small, .permissions div { display: block; font-size: 28px; line-height: 1.3; }
+    .menu strong { color: var(--blue); }
+    .menu strong, .menu div { padding-block: 7px; }
+    .menu small { margin-block-start: 12px; color: var(--muted); }
+    .menu div + div { border-top: 1px solid #e5e8ef; }
+
+    .permissions {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+    }
+
+    .permissions div { display: grid; grid-template-columns: 222px 1fr; align-items: baseline; gap: 8px; }
+    .permissions dt { font-weight: 650; color: var(--blue); }
+    .permissions dd { margin: 0; color: var(--muted); }
+
+    .promo {
+      width: 100vw;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 36px;
+      background: var(--ground);
+    }
+
+    .promo section {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 35px;
+      width: 100%;
+      height: 100%;
+      border-radius: 36px;
+      background: var(--card);
+    }
+
+    .promo img { display: block; width: 260px; height: 260px; }
+    .promo h1 { font-size: 96px; margin: 0 0 16px; }
+    .promo p { font-size: 38px; margin: 0; }
+    .social section { background: var(--tint); }
+    .social img { width: 230px; height: 230px; }
+    .small { padding: 18px; }
+    .small section { flex-direction: column; gap: 0; padding: 18px; border-radius: 24px; text-align: center; }
+    .small img { width: 108px; height: 108px; }
+    .small h1 { font-size: 42px; margin: 0 0 7px; }
+    .small p { font-size: 23px; }
+  </style>
+</head>
+<body>
+  <template id="screenshot">
+    <main class="art">
+      <section class="copy">
+        <div class="brand"><img src="/icons/icon-128.svg" alt=""><span></span></div>
+        <h1></h1>
+        <p></p>
+      </section>
+      <div class="panel"><div class="popup-frame"><iframe title="Tab Links"></iframe></div></div>
+    </main>
+  </template>
+  <template id="promo">
+    <main class="promo">
+      <section>
+        <img src="/icons/icon-128.svg" alt="">
+        <div><h1>Tab Links</h1><p>Copy tab URLs and open batches.</p></div>
+      </section>
+    </main>
+  </template>
+</body>
+</html>

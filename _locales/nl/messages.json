@@ -1,0 +1,86 @@
+{
+  "extensionName": { "message": "Tabbladlinks – URL’s kopiëren en meerdere links openen" },
+  "extensionShortName": { "message": "Tabbladlinks" },
+  "extensionDescription": { "message": "Eén opensource-extensie kopieert tabblad-URL’s en opent links tegelijk, zonder het klembord te lezen of het netwerk te gebruiken." },
+  "commandCopySelected": { "message": "Kopieer links van geselecteerde tabbladen" },
+  "commandCopyWindow": { "message": "Kopieer tabbladlinks uit het huidige venster" },
+  "commandCopyAll": { "message": "Kopieer tabbladlinks uit alle vensters" },
+  "commandOpenPopup": { "message": "Open het venster van Tabbladlinks" },
+  "copyHeading": { "message": "Tabbladlinks kopiëren" },
+  "tabMenuSelected": { "message": "URL’s van geselecteerde tabbladen kopiëren" },
+  "copyTitle": { "message": "Kopieer links." },
+  "copyHint": { "message": "Kies welke tabbladen." },
+  "scopeSelected": { "message": "Geselecteerde tabbladen" },
+  "scopeWindow": { "message": "Huidig venster" },
+  "scopeAll": { "message": "Alle vensters" },
+  "copySelectedLabel": {
+    "message": "Geselecteerde tabbladen: kopieer $COUNT$ links",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "copyWindowLabel": {
+    "message": "Huidig venster: kopieer $COUNT$ tabbladlinks",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "copyAllLabel": {
+    "message": "Alle vensters: kopieer $COUNT$ tabbladlinks",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSelected": {
+    "message": "Geselecteerde tabbladen ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "openTitle": { "message": "Open links." },
+  "openHint": { "message": "Eén per regel." },
+  "urlLabel": { "message": "Links om te openen" },
+  "urlPlaceholder": { "message": "Plak links of tekst met links" },
+  "linksFound": {
+    "message": "Gevonden links: $COUNT$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "openInNewWindow": { "message": "Openen in een nieuw venster" },
+  "openAll": { "message": "Alles openen" },
+  "copiedLinks": {
+    "message": "Gekopieerd: $COUNT$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabListError": { "message": "Kan de tabbladlijst niet ophalen" },
+  "copyError": { "message": "Kan de links niet kopiëren" },
+  "openingLinks": { "message": "Links openen…" },
+  "openResult": {
+    "message": "Geopend: $OPENED$ · Overgeslagen: $SKIPPED$",
+    "placeholders": {
+      "OPENED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "openError": { "message": "Geen resultaat ontvangen" },
+  "clipboardJustification": { "message": "Tabbladlinks kopiëren via het contextmenu of sneltoetsen." }
+}

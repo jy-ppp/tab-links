@@ -1,0 +1,86 @@
+{
+  "extensionName": { "message": "Link delle schede – Copia gli URL e apri più link" },
+  "extensionShortName": { "message": "Link schede" },
+  "extensionDescription": { "message": "Un’estensione open source per copiare gli URL delle schede e aprire più link, senza leggere gli appunti né usare la rete." },
+  "commandCopySelected": { "message": "Copia i link delle schede selezionate" },
+  "commandCopyWindow": { "message": "Copia i link della finestra corrente" },
+  "commandCopyAll": { "message": "Copia i link di tutte le finestre" },
+  "commandOpenPopup": { "message": "Apri il pannello di Link schede" },
+  "copyHeading": { "message": "Copia i link delle schede" },
+  "tabMenuSelected": { "message": "Copia gli URL delle schede selezionate" },
+  "copyTitle": { "message": "Copia i link." },
+  "copyHint": { "message": "Scegli quali schede." },
+  "scopeSelected": { "message": "Schede selezionate" },
+  "scopeWindow": { "message": "Finestra corrente" },
+  "scopeAll": { "message": "Tutte le finestre" },
+  "copySelectedLabel": {
+    "message": "Schede selezionate: copia link ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "copyWindowLabel": {
+    "message": "Finestra corrente: copia link delle schede ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "copyAllLabel": {
+    "message": "Tutte le finestre: copia link delle schede ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSelected": {
+    "message": "Schede selezionate ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "openTitle": { "message": "Apri i link." },
+  "openHint": { "message": "Uno per riga." },
+  "urlLabel": { "message": "Link da aprire" },
+  "urlPlaceholder": { "message": "Incolla link o testo con link" },
+  "linksFound": {
+    "message": "Link trovati: $COUNT$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "openInNewWindow": { "message": "Apri in una nuova finestra" },
+  "openAll": { "message": "Apri tutti" },
+  "copiedLinks": {
+    "message": "Link copiati: $COUNT$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabListError": { "message": "Impossibile caricare l’elenco delle schede" },
+  "copyError": { "message": "Impossibile copiare i link" },
+  "openingLinks": { "message": "Apertura in corso…" },
+  "openResult": {
+    "message": "Aperti: $OPENED$ · Ignorati: $SKIPPED$",
+    "placeholders": {
+      "OPENED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "openError": { "message": "Risultato non disponibile" },
+  "clipboardJustification": { "message": "Copia i link delle schede dal menu contestuale o con le scorciatoie da tastiera." }
+}

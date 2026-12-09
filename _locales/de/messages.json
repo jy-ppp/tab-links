@@ -1,0 +1,70 @@
+{
+  "extensionName": { "message": "Tab-Links – Tab-URLs kopieren und Links gesammelt öffnen" },
+  "extensionShortName": { "message": "Tab-Links" },
+  "extensionDescription": { "message": "Eine Open-Source-Erweiterung kopiert Tab-URLs und öffnet Links gesammelt, ohne die Zwischenablage zu lesen oder online zu gehen." },
+  "commandCopySelected": { "message": "Links ausgewählter Tabs kopieren" },
+  "commandCopyWindow": { "message": "Tab-Links im aktuellen Fenster kopieren" },
+  "commandCopyAll": { "message": "Tab-Links in allen Fenstern kopieren" },
+  "commandOpenPopup": { "message": "Tab-Links-Popup öffnen" },
+  "copyHeading": { "message": "Tab-Links kopieren" },
+  "tabMenuSelected": { "message": "URLs der ausgewählten Tabs kopieren" },
+  "copyTitle": { "message": "Links kopieren." },
+  "copyHint": { "message": "Bereich wählen." },
+  "scopeSelected": { "message": "Ausgewählte Tabs" },
+  "scopeWindow": { "message": "Aktuelles Fenster" },
+  "scopeAll": { "message": "Alle Fenster" },
+  "copySelectedLabel": {
+    "message": "Ausgewählte Tabs: $COUNT$ Links kopieren",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "copyWindowLabel": {
+    "message": "Aktuelles Fenster: $COUNT$ Tab-Links kopieren",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "copyAllLabel": {
+    "message": "Alle Fenster: $COUNT$ Tab-Links kopieren",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "menuSelected": {
+    "message": "Ausgewählte Tabs ($COUNT$)",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "openTitle": { "message": "Links öffnen." },
+  "openHint": { "message": "Einer pro Zeile." },
+  "urlLabel": { "message": "Zu öffnende Links" },
+  "urlPlaceholder": { "message": "Links oder Text mit Links einfügen" },
+  "linksFound": {
+    "message": "Gefundene Links: $COUNT$",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "openInNewWindow": { "message": "In neuem Fenster öffnen" },
+  "openAll": { "message": "Alle öffnen" },
+  "copiedLinks": {
+    "message": "Kopiert: $COUNT$",
+    "placeholders": {
+      "COUNT": { "content": "$1" }
+    }
+  },
+  "tabListError": { "message": "Tab-Liste konnte nicht geladen werden" },
+  "copyError": { "message": "Links konnten nicht kopiert werden" },
+  "openingLinks": { "message": "Links werden geöffnet…" },
+  "openResult": {
+    "message": "Geöffnet: $OPENED$ · Übersprungen: $SKIPPED$",
+    "placeholders": {
+      "OPENED": { "content": "$1" },
+      "SKIPPED": { "content": "$2" }
+    }
+  },
+  "openError": { "message": "Ergebnis konnte nicht abgerufen werden" },
+  "clipboardJustification": { "message": "Tab-Links über das Kontextmenü oder per Tastenkürzel kopieren." }
+}

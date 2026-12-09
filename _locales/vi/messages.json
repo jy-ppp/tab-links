@@ -1,0 +1,86 @@
+{
+  "extensionName": { "message": "Liên kết thẻ – Sao chép URL của thẻ và mở nhiều liên kết" },
+  "extensionShortName": { "message": "Liên kết thẻ" },
+  "extensionDescription": { "message": "Một tiện ích mã nguồn mở để sao chép URL của thẻ và mở nhiều liên kết, không đọc bộ nhớ tạm hay gửi yêu cầu mạng." },
+  "commandCopySelected": { "message": "Sao chép liên kết của các thẻ đã chọn" },
+  "commandCopyWindow": { "message": "Sao chép liên kết của các thẻ trong cửa sổ hiện tại" },
+  "commandCopyAll": { "message": "Sao chép liên kết của các thẻ trong mọi cửa sổ" },
+  "commandOpenPopup": { "message": "Mở bảng Liên kết thẻ" },
+  "copyHeading": { "message": "Sao chép liên kết của thẻ" },
+  "tabMenuSelected": { "message": "Sao chép URL của các thẻ đã chọn" },
+  "copyTitle": { "message": "Sao chép liên kết." },
+  "copyHint": { "message": "Chọn phạm vi." },
+  "scopeSelected": { "message": "Thẻ đã chọn" },
+  "scopeWindow": { "message": "Cửa sổ hiện tại" },
+  "scopeAll": { "message": "Mọi cửa sổ" },
+  "copySelectedLabel": {
+    "message": "Thẻ đã chọn: sao chép $COUNT$ liên kết",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "copyWindowLabel": {
+    "message": "Cửa sổ hiện tại: sao chép $COUNT$ liên kết của thẻ",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "copyAllLabel": {
+    "message": "Mọi cửa sổ: sao chép $COUNT$ liên kết của thẻ",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuSelected": {
+    "message": "Thẻ đã chọn ($COUNT$)",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "openTitle": { "message": "Mở liên kết." },
+  "openHint": { "message": "Mỗi dòng một liên kết." },
+  "urlLabel": { "message": "Liên kết cần mở" },
+  "urlPlaceholder": { "message": "Dán liên kết hoặc văn bản chứa liên kết" },
+  "linksFound": {
+    "message": "Tìm thấy $COUNT$ liên kết",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "openInNewWindow": { "message": "Mở trong cửa sổ mới" },
+  "openAll": { "message": "Mở tất cả" },
+  "copiedLinks": {
+    "message": "Đã sao chép $COUNT$ liên kết",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      }
+    }
+  },
+  "tabListError": { "message": "Không lấy được danh sách thẻ" },
+  "copyError": { "message": "Không sao chép được liên kết" },
+  "openingLinks": { "message": "Đang mở liên kết…" },
+  "openResult": {
+    "message": "Đã mở: $OPENED$ · Đã bỏ qua: $SKIPPED$",
+    "placeholders": {
+      "OPENED": {
+        "content": "$1"
+      },
+      "SKIPPED": {
+        "content": "$2"
+      }
+    }
+  },
+  "openError": { "message": "Không nhận được kết quả" },
+  "clipboardJustification": { "message": "Sao chép liên kết của thẻ bằng menu chuột phải hoặc phím tắt." }
+}

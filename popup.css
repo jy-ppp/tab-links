@@ -1,0 +1,306 @@
+:root {
+  color-scheme: light dark;
+  font: 14px/20px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Hiragino Sans", "Malgun Gothic", system-ui, sans-serif;
+  --ground: #f5f5f7;
+  --tile: #fff;
+  --ink: #1d1d1f;
+  --soft: #6e6e73;
+  --action: #0071e3;
+  --action-hover: #006ad5;
+  --on-action: #fff;
+  --link: #0066cc;
+  --badge-text: #0065cc;
+  --tint: rgba(0, 113, 227, .10);
+  --hover: #f5f5f7;
+  --focus: var(--action);
+  --shadow: 2px 4px 12px rgba(0, 0, 0, .08);
+  background: var(--ground);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #161617;
+    --tile: #272729;
+    --ink: #f5f5f7;
+    --soft: #a1a1a6;
+    --link: #2997ff;
+    --badge-text: #29b9ff;
+    --tint: rgba(41, 151, 255, .18);
+    --hover: #323235;
+    --focus: var(--link);
+    --shadow: none;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  inline-size: 360px;
+  max-inline-size: 100%;
+  margin: 0;
+  padding: 16px;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+h2 {
+  margin-block: 2px 8px;
+  margin-inline: 4px;
+  color: var(--soft);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.016em;
+}
+
+.heading-title { color: var(--ink); }
+
+section + section { margin-block-start: 18px; }
+
+.card {
+  background: var(--tile);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: -.016em;
+  cursor: pointer;
+  transition: background-color 100ms linear;
+}
+
+button:disabled { cursor: default; }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.copy-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-block: 8px;
+  padding-inline: 16px 12px;
+  background: var(--tile);
+  text-align: start;
+}
+
+.copy-controls button:enabled:hover { background: var(--hover); }
+.copy-controls button:disabled { color: var(--soft); }
+
+.copy-controls button:first-child,
+textarea {
+  border-start-start-radius: 14px;
+  border-start-end-radius: 14px;
+}
+
+.copy-controls button:last-child {
+  border-end-start-radius: 14px;
+  border-end-end-radius: 14px;
+}
+
+.copy-controls button:focus-visible,
+textarea:focus-visible { outline-offset: -2px; }
+
+.count {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-inline-size: 28px;
+  block-size: 28px;
+  padding-inline: 9px;
+  border-radius: 980px;
+  background: var(--tint);
+  color: var(--badge-text);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.count.copied {
+  background: var(--action);
+  color: var(--on-action);
+}
+
+.copy-check {
+  display: none;
+  inline-size: 12px;
+  block-size: 12px;
+}
+
+.copied .copy-check { display: block; }
+.copied .count-value { display: none; }
+
+textarea {
+  display: block;
+  inline-size: 100%;
+  block-size: 94px;
+  max-block-size: 220px;
+  resize: vertical;
+  padding-block: 12px 6px;
+  padding-inline: 16px;
+  border: 0;
+  background: var(--tile);
+  color: var(--ink);
+  font: 12px/18px ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+textarea::placeholder { color: var(--soft); }
+
+#recognized,
+.result {
+  color: var(--soft);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+#recognized {
+  margin: 0;
+  padding-block-end: 12px;
+  padding-inline: 16px;
+}
+
+.result {
+  margin-block: 8px 0;
+  margin-inline: 4px;
+}
+
+.result:empty { margin-block: 0; }
+
+#copy-status { color: var(--link); }
+
+.open-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-block-start: 12px;
+  margin-inline: 4px;
+}
+
+.checkbox {
+  display: flex;
+  flex: 1 1 132px;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+  min-block-size: 24px;
+  font-size: 13px;
+  line-height: 18px;
+  cursor: pointer;
+}
+
+.checkbox input {
+  appearance: none;
+  flex: none;
+  inline-size: 16px;
+  block-size: 16px;
+  margin: 0;
+  border: 1px solid var(--soft);
+  border-radius: 4px;
+  background: var(--tile);
+  cursor: inherit;
+}
+
+.checkbox input:checked {
+  border-color: var(--action);
+  background: var(--action);
+}
+
+.checkbox input:checked::before {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  background: var(--on-action);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.5 5 9l4.5-6'/%3E%3C/svg%3E") center / 10px no-repeat;
+  content: "";
+}
+
+#open {
+  min-block-size: 36px;
+  max-inline-size: 100%;
+  margin-inline-start: auto;
+  padding-block: 8px;
+  padding-inline: 18px;
+  border-radius: 980px;
+  background: var(--action);
+  color: var(--on-action);
+}
+
+#open:enabled:hover { background: var(--action-hover); }
+
+#open:disabled {
+  background: var(--tint);
+  color: var(--badge-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --ground: Canvas;
+    --tile: Canvas;
+    --ink: CanvasText;
+    --soft: CanvasText;
+    --link: CanvasText;
+    --action: ButtonFace;
+    --action-hover: ButtonFace;
+    --on-action: ButtonText;
+    --badge-text: CanvasText;
+    --tint: Canvas;
+    --hover: ButtonFace;
+    --focus: Highlight;
+  }
+
+  .copy-controls button,
+  #open { border: 1px solid ButtonText; }
+
+  .count,
+  textarea { border: 1px solid CanvasText; }
+
+  .count.copied {
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .copy-controls button:disabled,
+  #open:disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .checkbox input,
+  .checkbox input:checked {
+    appearance: auto;
+    accent-color: auto;
+  }
+
+  .checkbox input:checked::before { content: none; }
+}
+
+.copy-label {
+  font-size: 15px;
+}
