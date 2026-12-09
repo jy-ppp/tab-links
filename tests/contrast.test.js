@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-const css = readFileSync(new URL('./popup.css', import.meta.url), 'utf8');
+const css = readFileSync(new URL('../extension/popup.css', import.meta.url), 'utf8');
 
 function variables(block) {
   assert.ok(block, '找不到配色变量');

@@ -20,6 +20,6 @@ Cliquez sur l’icône dans la barre d’outils et choisissez la portée de la c
 
 Oui. Sélectionnez plusieurs onglets dans la même fenêtre, puis choisissez **Onglets sélectionnés**. Les adresses HTTP et HTTPS sont aussi repérées dans le texte que vous collez.
 
-[Autorisations](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/manifest.json) · [Confidentialité](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md) · [Tests de copie et d’ouverture](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/urls.test.js)
+[Autorisations](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/extension/manifest.json) · [Confidentialité](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md) · [Tests de copie et d’ouverture](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/tests/urls.test.js)
 
-Le code source est sur GitHub, où vous pouvez donner une étoile à l’extension si elle vous est utile. https://github.com/jy-ppp/tab-links-copy-open-urls
+Le code source est sur GitHub. https://github.com/jy-ppp/tab-links-copy-open-urls

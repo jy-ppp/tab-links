@@ -6,134 +6,224 @@
   <title>Tab Links</title>
   <style>
     :root {
-      --ground: #f5f5f7;
-      --card: #fff;
-      --ink: #1d1d1f;
-      --muted: #515154;
-      --blue: #0066cc;
-      --tint: #e8f2ff;
+      --ink: #102744;
+      --muted: #354e6b;
+      --blue: #084a96;
+      --ground: #c5defb;
+      --edge: #a9c9ee;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
       color: var(--ink);
-      background: var(--ground);
       color-scheme: light;
     }
 
-    :lang(zh) { font-family: "PingFang SC", "Microsoft YaHei", -apple-system, system-ui, sans-serif; }
-
     * { box-sizing: border-box; }
     body { margin: 0; }
+    h1, p, dl, dd { margin: 0; }
+    h1 { font-size: 68px; line-height: 1.08; letter-spacing: -.035em; font-weight: 700; white-space: pre-line; }
+    :lang(zh) h1 { letter-spacing: -.035em; }
+    p { color: var(--muted); font-size: 30px; line-height: 1.4; }
 
-    .art {
+    main {
       width: 100vw;
       height: 100vh;
-      padding: 64px 72px;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 500px;
-      align-items: center;
-      gap: 56px;
+      background: var(--ground);
+      background-image: radial-gradient(ellipse at 7% 4%, #f2f8ff, transparent 76%),
+        linear-gradient(150deg, #d9eaff, var(--ground));
     }
 
-    .copy { display: grid; justify-items: start; gap: 24px; }
-    .copy > * { margin: 0; }
-    h1 { font-size: 68px; line-height: 1.08; letter-spacing: -.045em; font-weight: 750; white-space: pre-line; }
-    :lang(zh) h1 { letter-spacing: -.035em; }
-    p { font-size: 30px; line-height: 1.38; color: var(--muted); }
+    .art {
+      padding: 58px 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 552px;
+      align-items: center;
+      gap: 54px;
+    }
 
+    .copy { display: grid; justify-items: start; gap: 26px; }
     .brand {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      margin-inline-start: -8px;
       color: var(--blue);
       font-weight: 700;
       font-size: 28px;
-      line-height: 1.2;
-      margin-inline-start: -8px;
     }
 
-    .brand img { width: 56px; height: 56px; }
+    .brand img { width: 62px; height: 62px; }
 
     .panel {
       display: grid;
       place-items: center;
-      min-height: 640px;
-      border-radius: 36px;
-      background: var(--tint);
+      min-height: 642px;
+      border: 1px solid var(--edge);
+      border-radius: 40px;
+      background: #d4e7ff;
+      background-image: radial-gradient(ellipse at top right, #f3f8ff, transparent 85%);
     }
-
-    .panel.dark { background: #e2eeff; }
 
     .popup-frame {
       overflow: hidden;
-      border-radius: 23px;
-      box-shadow: 0 18px 42px rgba(28, 61, 108, .17);
-      background: var(--ground);
+      border-radius: 24px;
+      box-shadow: 0 18px 48px rgba(17, 59, 113, .24), 0 0 0 1px rgba(21, 54, 98, .13);
     }
 
     iframe {
       display: block;
       width: 360px;
       border: 0;
-      transform: scale(1.22);
+      color-scheme: light;
+      transform: scale(1.38);
       transform-origin: top left;
     }
 
+    iframe.dark { color-scheme: dark; }
+
+    .menu-art { grid-template-columns: minmax(0, 1fr) 652px; gap: 42px; }
+    .menu-art h1 { font-size: 64px; }
+    .browser {
+      position: relative;
+      width: 100%;
+      height: 428px;
+      padding: 20px 14px 14px;
+      border: 1px solid #a2bddf;
+      border-radius: 24px;
+      background: #dee8f6;
+      box-shadow: 0 24px 52px rgba(33, 69, 112, .18);
+    }
+
+    .tab-strip { display: flex; align-items: end; gap: 4px; height: 55px; padding-inline: 6px; }
+    .tab {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex: 1;
+      padding: 12px 9px;
+      border-radius: 13px 13px 0 0;
+      color: #38485e;
+      font-size: 17px;
+      white-space: nowrap;
+    }
+    .tab.selected { background: #c2d9fc; color: #173558; }
+    .tab.active { background: #a6cafb; font-weight: 650; }
+    .tab .favicon { flex: none; width: 12px; height: 12px; border-radius: 4px; background: #426b9c; }
+    .tab:nth-child(2) .favicon { background: #266c54; }
+    .tab:nth-child(3) .favicon { background: #6d5896; }
+    .tab:nth-child(4) .favicon { background: #926239; }
+    .tab .close { margin-inline-start: auto; }
+    .tab-add { padding: 8px; color: #38485e; font-size: 22px; }
+    .address {
+      height: 46px;
+      padding: 7px 10px;
+      border-radius: 0 12px 0 0;
+      background: #f7faff;
+    }
+    .address span {
+      display: block;
+      padding: 5px 16px;
+      border-radius: 50px;
+      color: #3e536e;
+      background: #e9f0fa;
+      font-size: 17px;
+    }
+
+    .browser-page {
+      height: 271px;
+      padding: 50px 36px;
+      border-radius: 0 0 12px 12px;
+      background: #f4f8ff;
+    }
+    .browser-page span {
+      display: block;
+      height: 10px;
+      width: 64%;
+      margin-block: 0 20px;
+      border-radius: 30px;
+      background: #dee9f8;
+    }
+    .browser-page span:first-child { width: 34%; height: 18px; }
+    .browser-page span:last-child { width: 54%; }
+
     .menu {
-      align-self: stretch;
-      padding: 18px 24px;
-      border: 1px solid #d5deec;
-      border-radius: 16px;
-      background: var(--card);
+      position: absolute;
+      top: 69px;
+      left: 218px;
+      min-width: 314px;
+      padding: 8px;
+      border: 1px solid #d1d7df;
+      border-radius: 13px;
+      color: #455366;
+      background: #fbfcfe;
+      box-shadow: 0 12px 30px rgba(23, 49, 79, .24);
     }
-
-    .menu strong, .menu div, .menu small, .permissions div { display: block; font-size: 28px; line-height: 1.3; }
-    .menu strong { color: var(--blue); }
-    .menu strong, .menu div { padding-block: 7px; }
-    .menu small { margin-block-start: 12px; color: var(--muted); }
-    .menu div + div { border-top: 1px solid #e5e8ef; }
-
-    .permissions {
-      display: grid;
-      gap: 10px;
-      margin: 0;
+    .menu .item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 7px;
+      font-size: 20px;
+      line-height: 24px;
     }
+    .menu .item span:first-child { width: 24px; text-align: center; }
+    .menu .command { color: #113b70; background: #e4efff; font-weight: 650; }
+    .menu img { width: 24px; height: 24px; }
+    .menu hr { margin: 5px 4px; border: 0; border-top: 1px solid #dce3ed; }
+    .menu-figure { margin: 0; }
+    .menu-figure figcaption { margin-top: 18px; text-align: right; color: var(--muted); font-size: 20px; }
 
-    .permissions div { display: grid; grid-template-columns: 222px 1fr; align-items: baseline; gap: 8px; }
-    .permissions dt { font-weight: 650; color: var(--blue); }
-    .permissions dd { margin: 0; color: var(--muted); }
+    .permissions { padding: 42px; min-height: auto; }
+    .permissions dl { display: grid; gap: 24px; width: 100%; }
+    .permissions .permission + .permission { padding-top: 24px; border-top: 1px solid #a8c8ed; }
+    .permissions dt { color: var(--blue); font-size: 29px; font-weight: 700; }
+    .permissions dd { margin-top: 5px; color: var(--muted); font-size: 28px; line-height: 1.32; }
 
     .promo {
-      width: 100vw;
-      height: 100vh;
       display: grid;
       place-items: center;
-      padding: 36px;
-      background: var(--ground);
+      background-color: #b4d8fc;
+      background-image: radial-gradient(ellipse at 0 0, #f1f8ff, transparent 71%),
+        radial-gradient(ellipse at 91% 100%, #80b7f4, transparent 68%);
     }
-
-    .promo section {
+    .promo-content {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 35px;
-      width: 100%;
-      height: 100%;
-      border-radius: 36px;
-      background: var(--card);
+      gap: 20px;
     }
+    .promo-content img { width: 220px; height: 220px; }
+    .promo h1 { font-size: 100px; line-height: 1.24; }
+    .promo p { margin-top: 15px; color: #1c4268; font-size: 39px; }
+    .promo.large {
+      padding: 36px 100px 36px 56px;
+      grid-template-columns: minmax(0, 1fr) 420px;
+      gap: 60px;
+    }
+    .large .promo-content img { width: 155px; height: 155px; }
+    .large h1 { font-size: 88px; }
+    .large p { font-size: 35px; }
+    .large iframe { transform: scale(1.12); }
+    .small .promo-content { flex-direction: column; gap: 0; text-align: center; }
+    .small .promo-content img { width: 112px; height: 112px; }
+    .small h1 { font-size: 53px; }
+    .small p { margin-top: 10px; font-size: 24px; line-height: 1.26; }
 
-    .promo img { display: block; width: 260px; height: 260px; }
-    .promo h1 { font-size: 96px; margin: 0 0 16px; }
-    .promo p { font-size: 38px; margin: 0; }
-    .social section { background: var(--tint); }
-    .social img { width: 230px; height: 230px; }
-    .small { padding: 18px; }
-    .small section { flex-direction: column; gap: 0; padding: 18px; border-radius: 24px; text-align: center; }
-    .small img { width: 108px; height: 108px; }
-    .small h1 { font-size: 42px; margin: 0 0 7px; }
-    .small p { font-size: 23px; }
+    .readme-pair {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 88px;
+      background: #edeff2;
+    }
+    .readme-pair .popup-frame { border-radius: 34px; }
+    .readme-pair iframe { transform: scale(1.70); }
+    .readme-menu { display: grid; place-items: center; background: #edeff2; }
+    .readme-menu .menu-figure { width: 810px; }
+    .readme-menu .menu { left: 276px; }
   </style>
 </head>
 <body>
+  <template id="empty"><main></main></template>
   <template id="screenshot">
     <main class="art">
       <section class="copy">
@@ -141,20 +231,41 @@
         <h1></h1>
         <p></p>
       </section>
-      <div class="panel">
-        <div class="popup-frame">
-          <iframe title="Tab Links"></iframe>
+    </main>
+  </template>
+  <template id="popup">
+    <div class="popup-frame"><iframe title="Tab Links"></iframe></div>
+  </template>
+  <template id="menu">
+    <figure class="menu-figure">
+      <div class="browser">
+        <div class="tab-strip">
+          <div class="tab selected"><span class="favicon"></span><span class="tab-title"></span><span class="close">×</span></div>
+          <div class="tab selected"><span class="favicon"></span><span class="tab-title"></span><span class="close">×</span></div>
+          <div class="tab selected active"><span class="favicon"></span><span class="tab-title"></span><span class="close">×</span></div>
+          <div class="tab"><span class="favicon"></span><span class="tab-title"></span><span class="close">×</span></div>
+          <div class="tab-add">+</div>
+        </div>
+        <div class="address"><span>example.org/research</span></div>
+        <div class="browser-page"><span></span><span></span><span></span></div>
+        <div class="menu">
+          <div class="item command"><img src="/icons/icon-128.svg" alt=""><span></span></div>
+          <hr>
+          <div class="item"><span>×</span><span></span></div>
+          <div class="item"><span></span><span></span></div>
+          <div class="item"><span></span><span></span></div>
         </div>
       </div>
-    </main>
+      <figcaption></figcaption>
+    </figure>
   </template>
   <template id="promo">
     <main class="promo">
-      <section>
+      <section class="promo-content">
         <img src="/icons/icon-128.svg" alt="">
         <div>
           <h1>Tab Links</h1>
-          <p>Copy tab URLs and open batches.</p>
+          <p>Copy tab URLs. <br>Open many links at once.</p>
         </div>
       </section>
     </main>

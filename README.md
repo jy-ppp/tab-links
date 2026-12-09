@@ -1,92 +1,89 @@
-# Tab Links
-
-[![GitHub stars](https://img.shields.io/github/stars/jy-ppp/tab-links-copy-open-urls)](https://github.com/jy-ppp/tab-links-copy-open-urls/stargazers) [![License: MIT](https://img.shields.io/github/license/jy-ppp/tab-links-copy-open-urls)](LICENSE) [![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue)](manifest.json#L2)
+# <img src="extension/icons/icon-32.png" width="32" height="32" alt="Tab Links icon"> Tab Links
 
 Tab Links is an open-source Manifest V3 Chrome extension that copies URLs from selected tabs, the current window, or all windows and opens multiple URLs at once, without reading the clipboard or making network requests.
 
-[License](LICENSE) · [Manifest and permissions](manifest.json#L2-L9) · [Copy and opening tests](urls.test.js) · [Privacy policy](PRIVACY.md)
+[![GitHub stars](https://img.shields.io/github/stars/jy-ppp/tab-links-copy-open-urls)](https://github.com/jy-ppp/tab-links-copy-open-urls/stargazers) [![License MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE) [![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue)](extension/manifest.json#L2) [![Languages 16](https://img.shields.io/badge/Languages-16-blue)](extension/_locales) [![Permissions 4](https://img.shields.io/badge/Permissions-4-blue)](extension/manifest.json#L9) [![Network requests 0](https://img.shields.io/badge/Network_requests-0-blue)](PRIVACY.md)
 
-[简体中文](README.zh-CN.md)
+[Chrome Web Store (coming soon)](#install) · [Install from source](#install) · [简体中文](README.zh-CN.md) <!-- CHROME_WEB_STORE_URL -->
+
+![Light and dark popups show Selected tabs (3), Current window (12), and All windows (28), plus a URL input, a new-window checkbox, and an Open all button.](docs/popup.png)
+
+## What it does
+
+- **Copy tab URLs** from three scopes, with a count beside each copy button. [Popup code](extension/popup.js)
+- **Open multiple links** pasted as a list or embedded in text or Markdown. [Parser tests](tests/urls.test.js)
+- **Keep repeated URLs** in the order they appear in the list. [URL tests](tests/urls.test.js)
+- **Use Chrome’s display language** in 16 supported languages, with English as the fallback. [Language files](extension/_locales)
+
+![Illustration of a Chrome tab strip with three selected tabs and a Copy selected tab URLs command in the right-click menu.](docs/tab-menu.png)
 
 ## Install
 
-- From source, download and extract the [repository](https://github.com/jy-ppp/tab-links-copy-open-urls). In Chrome 116 or later, open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked**, and select the folder containing [manifest.json](manifest.json). [Chrome’s loading guide](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked)
+Load the `extension/` folder in Chrome 116 or later. Download and extract the [source repository](https://github.com/jy-ppp/tab-links-copy-open-urls). At `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the folder containing [manifest.json](extension/manifest.json).
 
 ## Use
 
-- **Popup.** Click the toolbar icon and choose **Selected tabs**, **Current window**, or **All windows**. The popup shows the tab count for each scope. [Popup](popup.html) · [Count logic](popup.js)
-- **Right-click menus.** Inside a supported webpage or on the extension’s toolbar icon, choose **Copy tab links** and a scope. On Chrome versions that support the `tab` menu context, right-click a tab in the tab strip to copy the selected tabs directly. On Chrome’s internal pages or the Chrome Web Store, you can use the popup or a shortcut. [Menu code](background.js)
-- **Keyboard shortcuts.** Set your own at `chrome://extensions/shortcuts`. The [four commands](manifest.json#L28-L33) cover the three copy scopes and opening the popup. All four start unassigned. [Chrome’s commands reference](https://developer.chrome.com/docs/extensions/reference/api/commands)
-- **Open a batch.** Paste a list or text containing URLs into the popup and choose **Open all**, or press `⌘Enter` on macOS or `Ctrl+Enter` on Windows or Linux. By default, new tabs open in the background in the current window. **Open in a new window** gives the new window focus while the background worker handles the batch. [Popup code](popup.js) · [Background code](background.js)
+- **Popup.** Click the toolbar icon, then choose a copy scope or paste URLs and click **Open all**. Select **Open in a new window** to keep the batch separate. [Popup](extension/popup.html)
+- **Right-click.** On a supported webpage or the toolbar icon, expand **Copy tab links**. On supported tab strips, choose **Copy selected tab URLs**. [Menu code](extension/background.js)
+- **Shortcuts.** At `chrome://extensions/shortcuts`, assign keys to open the popup or copy any scope. In the popup, use `⌘Enter` or `Ctrl+Enter` to open URLs. [Commands](extension/manifest.json#L28-L33)
 
 ## Permissions and privacy
 
-The [Manifest V3 declaration](manifest.json#L2) requests exactly four permissions.
+Tab Links uses four permissions. It makes **0 network requests** and never reads the clipboard.
 
-| Permission | What Tab Links uses it for |
-| --- | --- |
-| [`tabs`](manifest.json#L9) | Get the URLs of open tabs for the chosen scope. |
-| [`contextMenus`](manifest.json#L9) | Add three copy choices to the webpage and toolbar-icon menus and one selected-tabs command to supported tab strips. |
-| [`clipboardWrite`](manifest.json#L9) | Put the copied list on the clipboard. |
-| [`offscreen`](manifest.json#L9) | Use a hidden extension page to write the clipboard when a menu item or shortcut runs in the background. |
+| Permission | Use | Code |
+| --- | --- | --- |
+| `tabs` | Read URLs from open tabs. | [Tab query](extension/popup.js) |
+| `contextMenus` | Add right-click copy commands. | [Menu registration](extension/background.js) |
+| `clipboardWrite` | Write the requested list to the clipboard. | [Clipboard write](extension/offscreen.js) |
+| `offscreen` | Write the clipboard from a hidden page for menus and shortcuts. | [Offscreen document](extension/background.js) |
 
-The extension makes **0 network requests** and requests neither clipboard-read nor website host permissions. URL processing stays on your device. When you open a batch, Chrome loads the destinations you asked it to open. [Manifest](manifest.json#L9) · [Privacy policy](PRIVACY.md) · [Popup code](popup.js) · [Background code](background.js) · [Permission tests](locales.test.js)
-
-## Languages
-
-**10+ languages.** The interface follows Chrome’s display language and falls back to English. All 16 are English, 简体中文, 繁體中文, 日本語, 한국어, Español, Français, Deutsch, Português (Brasil), Русский, Italiano, Nederlands, Polski, Türkçe, Bahasa Indonesia, and Tiếng Việt. [Locale files](_locales) · [Locale tests](locales.test.js)
+URL processing stays on your device. When you open a batch, Chrome loads the destinations you chose. [Manifest](extension/manifest.json#L9) · [Privacy policy](PRIVACY.md)
 
 ## FAQ
 
-### How do I copy the URLs of all open tabs in Chrome?
+### How do I copy all tab URLs at once?
 
-Click the toolbar icon, then **All windows**. Choose **Current window** for just that window. The result has one URL per line, in window and tab order, with duplicates preserved. [Copy formatting tests](urls.test.js)
+Click **All windows** in the popup. You get one URL per line, in window and tab order. [Copy tests](tests/urls.test.js)
 
 ### How do I open multiple URLs at once?
 
-Paste the list into the popup and click **Open all**. Use one address per line, or paste text or Markdown containing HTTP or HTTPS addresses. The parser accepts whole-line `http://`, `https://`, `file://`, `chrome://`, and `chrome-extension://` addresses, fills in schemes for bare domains and local addresses, and skips lines it cannot recognize. Chrome may reject individual addresses when it opens the batch. [Parser](urls.js) · [Parsing tests](urls.test.js) · [Background code](background.js)
+Paste a list or text containing HTTP or HTTPS links, then click **Open all**. [Parser](extension/urls.js)
 
-### Why can I copy 14 tabs and reopen all 14, even when some URLs are the same?
+### Can I copy selected tabs from the tab strip’s right-click menu?
 
-Copying keeps one line per tab with an address, and opening preserves each occurrence in input order. If Chrome accepts all 14 entries, it opens 14 tabs. [Copy and duplicate tests](urls.test.js) · [Background code](background.js)
+Yes, when Chrome supports the `tab` menu context. Select tabs in the same window and choose **Copy selected tab URLs**. [Menu code](extension/background.js)
 
-### Why doesn't it read my clipboard?
+### Why keep duplicate URLs?
 
-You paste into a normal text field using Chrome’s paste action. Tab Links processes the text you put there and only needs clipboard permission to write the list you choose to copy. [Popup code](popup.js) · [Manifest](manifest.json#L9)
+Each tab gets its own line, even when two tabs share a URL. Each repeated entry opens again in input order. [URL tests](tests/urls.test.js)
 
-### Can I copy only the selected tabs?
+### Why doesn’t Tab Links read the clipboard?
 
-Yes. In the current window, hold `⌘` on macOS or `Ctrl` on Windows or Linux and click individual tabs, or use `Shift` to select a range. Then choose **Selected tabs**. [Selection logic](popup.js)
-
-### Can I copy tab URLs by right-clicking in the tab strip?
-
-Yes. When Chrome supports the `tab` menu context, right-click a tab and choose **Copy selected tab URLs**. That menu has one copy command for the current selection. The webpage and toolbar-icon menus offer all three scopes through their **Copy tab links** parent menu. [Menu code](background.js) · [Chrome contextMenus API](https://developer.chrome.com/docs/extensions/reference/api/contextMenus#type-ContextType)
+Chrome handles the paste action. The extension processes the text you put into the field. [Popup code](extension/popup.js)
 
 ## Comparison
 
-Checked 2026-12-09. Steps below are for the listed paths and exclude installation and one-time setup. For the two generic extension categories, permissions and steps that depend on a specific implementation are listed as variable.
+Checked 2026-12-09. Steps exclude installation and one-time setup. [Tab Links popup](extension/popup.html) · [Chrome shortcuts](https://support.google.com/chrome/answer/157179) · [Chrome bookmarks](https://support.google.com/chrome/answer/188842)
 
-| Approach | Extensions to install | Clipboard-read permission | Copy tab URLs | Open a batch |
+| Approach | Extensions | Clipboard read | Copy tab URLs | Open multiple URLs |
 | --- | ---: | --- | --- | --- |
-| Tab Links | 1 | No | 2 steps · open the popup, choose a scope | 3 steps · open the popup, paste, choose **Open all** |
-| Two separate extensions, one per task | 2 | Varies | Varies | Varies |
-| Two-in-one extension requiring clipboard read | 1 | Yes, by definition | Varies | Varies |
-| Chrome’s built-in bookmarks | 0 | No extension permission | 6 steps · invoke **Bookmark all tabs**, save to a new folder, open Bookmark Manager, open the folder, select its bookmarks, copy | 2 steps for an existing bookmark folder on the bookmarks bar · right-click the folder, choose **Open all**. Starting from a list of URLs requires adding them as bookmarks first. |
-
-Sources for the workflows and permission distinctions. [Tab Links popup](popup.html) · [Tab Links permissions](manifest.json#L9) · [Chrome keyboard shortcuts](https://support.google.com/chrome/answer/157179) · [Chrome bookmarks guide](https://support.google.com/chrome/answer/188842) · [Chromium bookmark copy on macOS](https://chromium.googlesource.com/chromium/src/+/46faceee7cf1c2564c4d11d34242b1981cbc28fa/components/bookmarks/browser/bookmark_pasteboard_helper_mac.mm#299) · [Chromium Open all](https://chromium.googlesource.com/chromium/src/+/28c75154ba3c91e5744c5b1483c2cc43cb435195/chrome/browser/ui/bookmarks/bookmark_context_menu_controller.cc#343)
+| Tab Links | 1 | No | 2 steps from the toolbar | 3 steps from the toolbar |
+| Separate extensions for copy and open | 2 | Varies | Varies | Varies |
+| Chrome bookmarks | 0 | No extension permission | Bookmark all tabs, then copy them in Bookmark Manager | Open all from an existing bookmark folder |
 
 ## Accessibility
 
-Use Tab and Shift+Tab to navigate and Enter or Space to activate buttons. The popup has visible keyboard focus, names each copy button with its scope and count for screen readers, and announces results in text. It supports light and dark palettes, system high-contrast mode (`forced-colors`), and reduced motion. [Popup markup](popup.html) · [Popup styles](popup.css) · [Contrast tests](contrast.test.js)
+The popup supports keyboard navigation, visible focus, screen-reader announcements, light and dark modes, forced colors, and reduced motion. [Popup markup](extension/popup.html) · [Contrast tests](tests/contrast.test.js)
 
-## Development and tests
+## Development
 
-The extension uses plain JavaScript, HTML, and CSS. From the repository root, run `node --test` to check URL parsing, copy formatting, localization, manifest settings, and light and dark contrast. Run `node tools/package.mjs` to create the distribution ZIP in `dist/`. [URL tests](urls.test.js) · [Locale and manifest tests](locales.test.js) · [Contrast tests](contrast.test.js) · [Packaging script](tools/package.mjs)
+From the repository root, run `node --test` and use `node tools/package.mjs` to build the ZIP in `dist/`. [Tests](tests) · [Packaging script](tools/package.mjs)
+
+## Support
+
+If Tab Links helps you, please [star the repository](https://github.com/jy-ppp/tab-links-copy-open-urls). To report a problem, [open an issue](https://github.com/jy-ppp/tab-links-copy-open-urls/issues).
 
 ## License
 
 [MIT](LICENSE) · [Changelog](CHANGELOG.md)
-
-## Support
-
-If Tab Links saves you time, giving it a star helps more people find it. If you run into a problem, please open an issue. [Repository](https://github.com/jy-ppp/tab-links-copy-open-urls) · [Issues](https://github.com/jy-ppp/tab-links-copy-open-urls/issues)

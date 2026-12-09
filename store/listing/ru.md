@@ -20,6 +20,6 @@
 
 Да. Выделите несколько вкладок в одном окне и выберите соответствующий пункт. Панель также распознаёт адреса HTTP и HTTPS в тексте.
 
-[Разрешения](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/manifest.json) · [Конфиденциальность](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md) · [Тесты копирования и открытия](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/urls.test.js)
+[Разрешения](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/extension/manifest.json) · [Конфиденциальность](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md) · [Тесты копирования и открытия](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/tests/urls.test.js)
 
-Исходный код доступен на GitHub, где можно поставить расширению звезду, если оно вам пригодилось. https://github.com/jy-ppp/tab-links-copy-open-urls
+Исходный код доступен на GitHub. https://github.com/jy-ppp/tab-links-copy-open-urls

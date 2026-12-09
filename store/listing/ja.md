@@ -20,6 +20,6 @@
 
 はい。入力欄で HTTP と HTTPS のアドレスを認識します。
 
-[権限](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/manifest.json) · [プライバシー](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md) · [コピーとオープンのテスト](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/urls.test.js)
+[権限](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/extension/manifest.json) · [プライバシー](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md) · [コピーとオープンのテスト](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/tests/urls.test.js)
 
-ソースコードは GitHub で公開しているので、便利だと感じたらスターを付けていただけると嬉しいです。 https://github.com/jy-ppp/tab-links-copy-open-urls
+ソースコードは GitHub で公開しています。 https://github.com/jy-ppp/tab-links-copy-open-urls

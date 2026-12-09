@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { parseUrls, tabsToText } from './urls.js';
+import { parseUrls, tabsToText } from '../extension/urls.js';
 
 test('接受五种完整 URL，去掉行首尾空白并忽略空行', () => {
   assert.deepEqual(parseUrls('\r\n http://example.com/a?b=1 \r\nhttps://example.com/\nfile:///tmp/a%20b.txt\rchrome://settings/\n \t'), {

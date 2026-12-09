@@ -20,6 +20,6 @@ Klik ikon di bilah alat dan pilih cakupan. Hasilnya berisi satu alamat per baris
 
 Bisa. Panel mengenali alamat HTTP dan HTTPS di dalam teks.
 
-[Izin](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/manifest.json) · [Privasi](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md) · [Pengujian penyalinan dan pembukaan](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/urls.test.js)
+[Izin](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/extension/manifest.json) · [Privasi](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md) · [Pengujian penyalinan dan pembukaan](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/tests/urls.test.js)
 
-Kode sumber tersedia di GitHub, dan jika ekstensi ini bermanfaat, silakan beri bintang. https://github.com/jy-ppp/tab-links-copy-open-urls
+Kode sumber tersedia di GitHub. https://github.com/jy-ppp/tab-links-copy-open-urls

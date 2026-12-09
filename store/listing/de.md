@@ -20,6 +20,6 @@ Klicken Sie auf das Symbol in der Symbolleiste und wählen Sie den gewünschten 
 
 Ja. Markieren Sie mehrere Tabs im selben Fenster und wählen Sie den entsprechenden Bereich. Im Eingabefeld werden auch HTTP- und HTTPS-Adressen in Text erkannt.
 
-[Berechtigungen](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/manifest.json) · [Datenschutz](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md) · [Tests zur Adressverarbeitung](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/urls.test.js)
+[Berechtigungen](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/extension/manifest.json) · [Datenschutz](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md) · [Tests zur Adressverarbeitung](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/tests/urls.test.js)
 
-Der Quellcode liegt auf GitHub, wo Sie der Erweiterung gern einen Stern geben können, wenn sie Ihnen hilft. https://github.com/jy-ppp/tab-links-copy-open-urls
+Der Quellcode liegt auf GitHub. https://github.com/jy-ppp/tab-links-copy-open-urls

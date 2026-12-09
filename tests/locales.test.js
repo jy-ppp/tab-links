@@ -7,8 +7,8 @@ function readJson(path) {
 }
 
 test('所有语言的消息键、占位符和 manifest 引用一致', () => {
-  const manifest = readJson('./manifest.json');
-  const locales = readdirSync(new URL('./_locales/', import.meta.url), { withFileTypes: true })
+  const manifest = readJson('../extension/manifest.json');
+  const locales = readdirSync(new URL('../extension/_locales/', import.meta.url), { withFileTypes: true })
     .filter(entry => entry.isDirectory())
     .map(entry => entry.name)
     .sort();
@@ -17,14 +17,14 @@ test('所有语言的消息键、占位符和 manifest 引用一致', () => {
   ]);
   assert.equal(manifest.default_locale, 'en');
 
-  const english = readJson('./_locales/en/messages.json');
+  const english = readJson('../extension/_locales/en/messages.json');
   const keys = Object.keys(english).sort();
-  const popup = readFileSync(new URL('./popup.html', import.meta.url), 'utf8');
+  const popup = readFileSync(new URL('../extension/popup.html', import.meta.url), 'utf8');
   const popupKeys = [...popup.matchAll(/data-i18n(?:-placeholder|-count-label)?="(\w+)"/g)];
   const manifestKeys = [...JSON.stringify(manifest).matchAll(/__MSG_([a-z0-9_]+?)__/gi)];
 
   for (const locale of locales) {
-    const messages = readJson(`./_locales/${locale}/messages.json`);
+    const messages = readJson(`../extension/_locales/${locale}/messages.json`);
     assert.deepEqual(Object.keys(messages).sort(), keys, locale);
 
     for (const key of keys) {
@@ -63,8 +63,8 @@ test('所有语言的消息键、占位符和 manifest 引用一致', () => {
 });
 
 test('各语言的扩展名称、短名和简短描述符合长度限制', () => {
-  for (const locale of readdirSync(new URL('./_locales/', import.meta.url))) {
-    const messages = readJson(`./_locales/${locale}/messages.json`);
+  for (const locale of readdirSync(new URL('../extension/_locales/', import.meta.url))) {
+    const messages = readJson(`../extension/_locales/${locale}/messages.json`);
     for (const [key, limit] of [['extensionName', 75], ['extensionShortName', 12], ['extensionDescription', 132]]) {
       const length = [...messages[key].message].length;
       assert.ok(length <= limit, `${locale}:${key} 为 ${length} 字符，超过 ${limit}`);
@@ -73,12 +73,12 @@ test('各语言的扩展名称、短名和简短描述符合长度限制', () =>
 });
 
 test('16 份商店材料的标题和短描述与扩展文案一致', () => {
-  const locales = readdirSync(new URL('./_locales/', import.meta.url)).sort();
-  const listings = readdirSync(new URL('./store/listing/', import.meta.url)).sort();
+  const locales = readdirSync(new URL('../extension/_locales/', import.meta.url)).sort();
+  const listings = readdirSync(new URL('../store/listing/', import.meta.url)).sort();
   assert.deepEqual(listings, locales.map(locale => `${locale}.md`));
   for (const locale of locales) {
-    const { extensionName, extensionDescription } = readJson(`./_locales/${locale}/messages.json`);
-    const listing = readFileSync(new URL(`./store/listing/${locale}.md`, import.meta.url), 'utf8');
+    const { extensionName, extensionDescription } = readJson(`../extension/_locales/${locale}/messages.json`);
+    const listing = readFileSync(new URL(`../store/listing/${locale}.md`, import.meta.url), 'utf8');
     const [, title, description] = listing.split(/^## .+$/m).map(section => section.trim());
     assert.equal(title, extensionName.message, locale);
     assert.equal(description, extensionDescription.message, locale);
@@ -86,7 +86,7 @@ test('16 份商店材料的标题和短描述与扩展文案一致', () => {
 });
 
 test('manifest 使用短名，保持四项权限和四个无默认键命令', () => {
-  const manifest = readJson('./manifest.json');
+  const manifest = readJson('../extension/manifest.json');
   assert.equal(manifest.manifest_version, 3);
   assert.equal(manifest.short_name, '__MSG_extensionShortName__');
   assert.equal(manifest.action.default_title, manifest.short_name);

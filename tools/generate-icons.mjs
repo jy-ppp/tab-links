@@ -14,8 +14,8 @@ const browser = await chromium.launch({ headless: true, args: ['--single-process
 try {
   const page = await browser.newPage({ deviceScaleFactor: 1 });
   for (const size of iconSizes) {
-    const source = new URL(`../icons/icon-${size}.svg`, import.meta.url);
-    const output = new URL(`../icons/icon-${size}.png`, import.meta.url);
+    const source = new URL(`../extension/icons/icon-${size}.svg`, import.meta.url);
+    const output = new URL(`../extension/icons/icon-${size}.png`, import.meta.url);
     const svg = await readFile(source, 'utf8');
     await page.setViewportSize({ width: size, height: size });
     await page.setContent(`<!doctype html><style>body { margin: 0 } svg { display: block }</style>${svg}`);
