@@ -6,7 +6,7 @@ Tab Links is an open-source Manifest V3 Chrome extension that copies URLs from s
 
 ## Topics
 
-`chrome-extension`, `tabs`, `copy-urls`, `open-multiple-urls`, `manifest-v3`, `accessibility`
+`chrome-extension`, `browser-extension`, `manifest-v3`, `tabs`, `tab-manager`, `clipboard`, `url`, `productivity`, `privacy`, `accessibility`
 
 ## Release v1.0.0
 
