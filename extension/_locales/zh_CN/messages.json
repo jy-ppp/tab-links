@@ -7,7 +7,7 @@
   "commandCopyAll": { "message": "复制所有窗口的全部标签链接" },
   "commandOpenPopup": { "message": "打开标签链接弹窗" },
   "copyHeading": { "message": "复制标签链接" },
-  "tabMenuSelected": { "message": "复制选中的标签页" },
+  "tabMenuSelected": { "message": "复制选中的标签页链接" },
   "copyTitle": { "message": "复制链接。" },
   "copyHint": { "message": "选一个范围。" },
   "scopeSelected": { "message": "选中的标签页" },

@@ -7,7 +7,7 @@
   "commandCopyAll": { "message": "複製所有視窗的分頁連結" },
   "commandOpenPopup": { "message": "開啟分頁連結面板" },
   "copyHeading": { "message": "複製分頁連結" },
-  "tabMenuSelected": { "message": "複製選取的分頁" },
+  "tabMenuSelected": { "message": "複製選取的分頁連結" },
   "copyTitle": { "message": "複製連結。" },
   "copyHint": { "message": "選擇範圍。" },
   "scopeSelected": { "message": "選取的分頁" },
