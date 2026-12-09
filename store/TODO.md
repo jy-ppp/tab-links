@@ -4,7 +4,7 @@
 | --- | --- |
 | `CHROME_WEB_STORE_URL` | In [README.md](../README.md) and [README.zh-CN.md](../README.zh-CN.md), replace the Chrome Web Store link’s install anchor with the listing URL and remove the coming-soon label and placeholder comment. |
 
-The repository is `https://github.com/jy-ppp/tab-links` (already in the READMEs, [manifest.json](../extension/manifest.json) and [submission.md](submission.md)). Make the source and MIT license publicly accessible before using the open-source description on the store.
+The public source and MIT license are in [tab-links](https://github.com/jy-ppp/tab-links). Follow the [submission checklist](SUBMIT.zh-CN.md), including making the revised privacy policy accessible before submitting.
 
 For the repository, use a name such as `tab-links`, the first sentence of the English README as its description, and the topics `chrome-extension`, `browser-extension`, `manifest-v3`, `tabs`, `tab-manager`, `clipboard`, `url`, `productivity`, `privacy`, and `accessibility`. Use [the GitHub social preview](images/github-social-preview.png) in the repository settings and attach the distribution ZIP to the `v1.0.0` release after approval.
 

@@ -6,20 +6,20 @@ Sekme URL’lerini kopyalayıp bağlantıları topluca açan bu açık kaynaklı
 
 ## Ayrıntılı açıklama
 
-Bu Chrome uzantısı seçili sekmelerin, geçerli pencerenin veya tüm pencerelerin adreslerini kopyalar ve yapıştırdığınız listedeki birden fazla adresi tek seferde açar. İşlemler cihazınızda yapılır. Uzantı panoyu okumaz ve ağ isteği göndermez. Manifest V3 kullanır, MIT lisansıyla açık kaynak olarak sunulur ve arayüzü ondan fazla dilde kullanılabilir.
+```text
+Bu Chrome uzantısı seçili sekmelerin, geçerli pencerenin veya tüm pencerelerin adreslerini kopyalar ve yapıştırdığınız listedeki birden fazla adresi tek seferde açar. İşlemler cihazınızda yapılır. Uzantı panoyu okumaz ve ağ isteği göndermez. Manifest V3 kullanır, MIT lisansıyla açık kaynak olarak sunulur ve arayüzü 16 dilde kullanılabilir.
 
-### Nasıl kullanılır?
+Nasıl kullanılır?
 
-Araç çubuğundaki simgeye tıklayıp kapsamı seçin. Sonuçta her satırda bir adres yer alır. Üç kopyalama seçeneğini görmek için web sayfasına veya uzantı simgesine sağ tıklayın. Chrome destekliyorsa sekme çubuğundaki sağ tıklama menüsünden seçiminizi doğrudan kopyalayabilirsiniz. Listeyi açmak için panele yapıştırıp **Tümünü aç** seçeneğine tıklayın. Geçerli pencereyi veya yeni bir pencereyi kullanabilirsiniz. Kısayolları `chrome://extensions/shortcuts` sayfasında ayarlayın. Adresler liste sırasıyla açılır. Tekrarlanan adresler de listedeki her sefer için ayrı ayrı açılır.
+Araç çubuğundaki simgeye tıklayıp kapsamı seçin. Sonuçta her satırda bir adres yer alır. Üç kopyalama seçeneğini görmek için web sayfasına veya uzantı simgesine sağ tıklayın. Chrome destekliyorsa sekme çubuğundaki sağ tıklama menüsünden seçiminizi doğrudan kopyalayabilirsiniz. Listeyi açmak için panele yapıştırıp Tümünü aç seçeneğine tıklayın. Geçerli pencereyi veya yeni bir pencereyi kullanabilirsiniz. Kısayolları chrome://extensions/shortcuts sayfasında ayarlayın. Adresler liste sırasıyla açılır. Tekrarlanan adresler de listedeki her sefer için ayrı ayrı açılır.
 
-### Dört izin ne işe yarar?
+Dört izin ne işe yarar?
 
-`tabs` sekme adreslerini alır, `contextMenus` menüyü ekler, `clipboardWrite` sonucu panoya yazar ve `offscreen` menü veya kısayol kullanıldığında arka planda yazmayı sağlar. Uzantı web sitelerine erişim istemez ve veri toplamaz.
+tabs sekme adreslerini alır, contextMenus menüyü ekler, clipboardWrite sonucu panoya yazar ve offscreen menü veya kısayol kullanıldığında arka planda yazmayı sağlar. Uzantı web sitelerine erişim istemez ve veri toplamaz.
 
-### Yalnızca seçtiğim sekmeleri kopyalayabilir miyim?
+Yalnızca seçtiğim sekmeleri kopyalayabilir miyim?
 
-Evet. Aynı pencerede birden fazla sekme seçin ve **Seçili sekmeler** seçeneğini kullanın. Panel, metin içindeki HTTP ve HTTPS adreslerini de tanır.
-
-[İzinler](https://github.com/jy-ppp/tab-links/blob/main/extension/manifest.json) · [Gizlilik](https://github.com/jy-ppp/tab-links/blob/main/PRIVACY.md) · [Kopyalama ve açma testleri](https://github.com/jy-ppp/tab-links/blob/main/tests/urls.test.js)
+Evet. Aynı pencerede birden fazla sekme seçin ve Seçili sekmeler seçeneğini kullanın. Panel, metin içindeki HTTP ve HTTPS adreslerini de tanır.
 
 Kaynak kodu GitHub’da bulabilirsiniz. https://github.com/jy-ppp/tab-links
+```
