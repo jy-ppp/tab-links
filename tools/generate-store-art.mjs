@@ -5,17 +5,18 @@ import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const playwright = process.argv[2] ?? join(homedir(), 'Desktop/codex/Claude-onboarding/tools/node_modules/playwright-core');
-const { chromium } = createRequire(import.meta.url)(resolve(playwright));
-const executablePath = process.env.TAB_LINKS_CHROMIUM_EXECUTABLE;
-const browser = await chromium.launch({
-  channel: 'chromium', headless: true,
-  ...(executablePath && { executablePath, args: ['--single-process', '--in-process-gpu'] }),
-});
+const playwrightPath = process.argv[2] ?? join(homedir(), 'Desktop/codex/Claude-onboarding/tools/node_modules/playwright-core');
+const { chromium } = createRequire(import.meta.url)(resolve(playwrightPath));
 
 const root = new URL('../', import.meta.url);
 const origin = 'https://tab-links.test';
 const outputDir = new URL('store/images/', root);
+const screenshotSize = { width: 1280, height: 800 };
+const promoImages = [
+  ['small', 'promo-small.png', 440, 280],
+  ['large', 'promo-large.png', 1400, 560],
+  ['social', 'github-social-preview.png', 1280, 640],
+];
 const screenshots = {
   en: {
     copy: ['Copy tab URLs in three scopes', 'Choose selected tabs, the current window, or all windows.'],
@@ -39,20 +40,17 @@ const screenshots = {
   },
 };
 
-const assets = new Map([
+const assetSources = [
   ['/', ['tools/store-art.html', 'text/html']],
   ['/popup.html', ['popup.html', 'text/html']],
   ['/popup.css', ['popup.css', 'text/css']],
   ['/popup.js', ['popup.js', 'text/javascript']],
   ['/urls.js', ['urls.js', 'text/javascript']],
   ['/icons/icon-128.svg', ['icons/icon-128.svg', 'image/svg+xml']],
-]);
-for (const [path, [file, contentType]] of assets) {
-  assets.set(path, { body: await readFile(new URL(file, root)), contentType });
-}
+];
 
-const lang = { en: 'en', zh_CN: 'zh-CN' };
-const examples = [
+const languageTags = { en: 'en', zh_CN: 'zh-CN' };
+const exampleUrls = [
   'https://example.com/docs',
   'https://example.org/research',
   'example.net/resources',
@@ -85,7 +83,7 @@ function mockChrome({ messages, language }) {
 }
 
 async function renderScreenshot(page, locale, shot, messages) {
-  const language = lang[locale];
+  const language = languageTags[locale];
   const [heading, subtitle, permissions] = screenshots[locale][shot];
   const translate = key => messages[key].message;
   await page.evaluate(({ language, shot, heading, subtitle, brand, menu, permissions }) => {
@@ -99,7 +97,7 @@ async function renderScreenshot(page, locale, shot, messages) {
     const iframe = document.querySelector('iframe');
     iframe.title = brand;
     iframe.src = '/popup.html';
-    if (shot === 'menu') {
+    if (menu) {
       const card = document.createElement('div');
       card.className = 'menu';
       for (const [index, text] of menu.entries()) {
@@ -125,18 +123,23 @@ async function renderScreenshot(page, locale, shot, messages) {
     }
   }, {
     language, shot, heading, subtitle, brand: translate('extensionShortName'), permissions,
-    menu: [
+    menu: shot === 'menu' ? [
       translate('copyHeading'), translate('menuSelected').replace('$COUNT$', '3'),
       translate('scopeWindow'), translate('scopeAll'),
       locale === 'en' ? 'Webpage menu illustration' : '网页右键菜单示意',
-    ],
+    ] : undefined,
   });
+  await preparePopup(page, shot, translate('linksFound'));
+}
+
+async function preparePopup(page, shot, linksFoundMessage) {
   const popup = page.frameLocator('iframe');
   await popup.locator('#copy-all:enabled').waitFor();
   if (shot === 'copy') await popup.locator('#copy-selected').focus();
   if (shot === 'open' || shot === 'dark') {
-    await popup.locator('#urls').fill(examples.join('\n'));
-    assert.equal(await popup.locator('#recognized').textContent(), translate('linksFound').replace('$COUNT$', '3'));
+    const count = String(exampleUrls.length);
+    await popup.locator('#urls').fill(exampleUrls.join('\n'));
+    assert.equal(await popup.locator('#recognized').textContent(), linksFoundMessage.replace('$COUNT$', count));
     if (shot === 'dark') await popup.locator('#new-window').check();
   }
   const contentHeight = await popup.locator('body').evaluate(async body => {
@@ -172,10 +175,12 @@ async function assertLayout(page, filename) {
     for (const element of document.querySelectorAll('h1, p, .brand span, .menu strong, .menu div, .menu small, dt, dd')) {
       const range = document.createRange();
       range.selectNodeContents(element);
-      if (!within(range.getBoundingClientRect(), art) || element.scrollWidth > element.clientWidth + 1 && getComputedStyle(element).display !== 'inline') {
+      const style = getComputedStyle(element);
+      const hasHorizontalOverflow = style.display !== 'inline' && element.scrollWidth > element.clientWidth + 1;
+      if (!within(range.getBoundingClientRect(), art) || hasHorizontalOverflow) {
         problems.push(`overflow: ${element.textContent}`);
       }
-      const foreground = luminance(getComputedStyle(element).color);
+      const foreground = luminance(style.color);
       let background = element;
       while (getComputedStyle(background).backgroundColor === 'rgba(0, 0, 0, 0)') background = background.parentElement;
       const surface = luminance(getComputedStyle(background).backgroundColor);
@@ -196,7 +201,7 @@ async function assertLayout(page, filename) {
   assert.deepEqual(problems, [], filename);
 }
 
-async function savePng(page, filename, width, height) {
+async function savePng(page, filename, { width, height }) {
   await assertLayout(page, filename);
   const png = await page.screenshot({ path: fileURLToPath(new URL(filename, outputDir)), animations: 'disabled' });
   assert.equal(png.subarray(12, 16).toString(), 'IHDR', filename);
@@ -205,6 +210,18 @@ async function savePng(page, filename, width, height) {
   assert.equal(png.readUInt8(25), 2, `${filename} must be RGB without alpha`);
   console.log(`${filename} ${width}×${height} RGB`);
 }
+
+const assets = new Map();
+for (const [path, [file, contentType]] of assetSources) {
+  assets.set(path, { body: await readFile(new URL(file, root)), contentType });
+}
+
+const executablePath = process.env.TAB_LINKS_CHROMIUM_EXECUTABLE;
+const browser = await chromium.launch({
+  channel: 'chromium', headless: true,
+  // The headless shell can use one process inside the macOS sandbox.
+  ...(executablePath && { executablePath, args: ['--single-process', '--in-process-gpu'] }),
+});
 
 try {
   await mkdir(outputDir, { recursive: true });
@@ -220,29 +237,26 @@ try {
     const messages = JSON.parse(await readFile(new URL(`_locales/${locale}/messages.json`, root), 'utf8'));
     for (const [index, shot] of Object.keys(screenshots[locale]).entries()) {
       const page = await context.newPage();
-      await page.setViewportSize({ width: 1280, height: 800 });
+      await page.setViewportSize(screenshotSize);
       await page.emulateMedia({ colorScheme: shot === 'dark' ? 'dark' : 'light' });
-      await page.addInitScript(mockChrome, { messages, language: lang[locale] });
+      await page.addInitScript(mockChrome, { messages, language: languageTags[locale] });
       await page.goto(origin);
       await renderScreenshot(page, locale, shot, messages);
-      await savePng(page, `${locale}-${index + 1}-${shot}.png`, 1280, 800);
+      await savePng(page, `${locale}-${index + 1}-${shot}.png`, screenshotSize);
       await page.close();
     }
   }
 
-  for (const [kind, filename, width, height] of [
-    ['small', 'promo-small.png', 440, 280],
-    ['large', 'promo-large.png', 1400, 560],
-    ['social', 'github-social-preview.png', 1280, 640],
-  ]) {
+  for (const [kind, filename, width, height] of promoImages) {
     const page = await context.newPage();
-    await page.setViewportSize({ width, height });
+    const size = { width, height };
+    await page.setViewportSize(size);
     await page.goto(origin);
     await page.evaluate(kind => {
       document.body.append(document.querySelector('#promo').content.cloneNode(true));
       document.querySelector('main').classList.add(kind);
     }, kind);
-    await savePng(page, filename, width, height);
+    await savePng(page, filename, size);
     await page.close();
   }
 } finally {

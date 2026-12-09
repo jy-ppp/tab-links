@@ -6,11 +6,11 @@ One open-source extension to copy tab URLs and open links in bulk, with no clipb
 
 ## Detailed description
 
-Tab Links copies URLs from selected tabs, the current window, or all windows and opens multiple URLs at once from a list you paste. Everything is processed on your device: the extension never reads the clipboard and makes zero network requests. It uses Manifest V3 and is open source under the MIT license, with an interface available in 10+ languages.
+Tab Links is a Chrome extension that copies URLs from selected tabs, the current window, or all windows and opens multiple URLs at once from a list you paste. Everything is processed on your device: the extension never reads the clipboard and makes zero network requests. It uses Manifest V3 and is open source under the MIT license, with an interface available in 10+ languages.
 
 ### How to use it
 
-Click the toolbar icon and choose a scope. The result has one address per line. On a webpage, you can also right-click and choose **Copy tab links**. To open a batch, paste into the popup and choose **Open all**. You can use the current window or a new one. Set your own shortcuts under `chrome://extensions/shortcuts`.
+Click the toolbar icon and choose a scope. The result has one address per line. Right-click a webpage or the toolbar icon for all three copy scopes. In Chrome versions that support tab-strip menus, right-click a tab to copy the current selection directly. To open a batch, paste into the popup and choose **Open all**. You can use the current window or a new one. Set your own shortcuts under `chrome://extensions/shortcuts`.
 
 ### Why four permissions?
 
@@ -22,4 +22,8 @@ Yes. Select several tabs in the same window, then choose **Selected tabs**.
 
 ### Can I paste text with addresses in it?
 
-Yes. The popup recognizes HTTP and HTTPS addresses in text or Markdown and keeps duplicates, so a copied list reopens exactly as it was.
+Yes. The popup recognizes HTTP and HTTPS addresses in text or Markdown. Repeated entries are kept and opened in input order.
+
+[Permissions](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/manifest.json) · [Privacy](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md) · [Copy and opening tests](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/urls.test.js)
+
+The source is on GitHub, and if you find Tab Links useful, you’re welcome to give it a star. https://github.com/jy-ppp/tab-links-copy-open-urls

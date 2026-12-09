@@ -1,11 +1,12 @@
-const explicitUrl = /^(?:https?|file|chrome|chrome-extension):\/\/\S+$/i;
-const localHost = /^(?:localhost|(?:\d{1,3}\.){3}\d{1,3}|\[[\da-f:.]+\])(?::\d+)?(?:[/?#]\S*)?$/i;
-const bareIpv6 = /^(?=[\da-f:.]*:[\da-f:.]*:)[\da-f:.]+$/i;
-const domain = /^(?:[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?\.)+(?:\p{L}{2,}|xn--[a-z\d-]+)\.?(?::\d+)?(?:[/?#]\S*)?$/iu;
+const wholeLineUrl = /^(?:https?|file|chrome|chrome-extension):\/\/\S+$/i;
+const localAddress = /^(?:localhost|(?:\d{1,3}\.){3}\d{1,3}|\[[\da-f:.]+\])(?::\d+)?(?:[/?#]\S*)?$/i;
+const bareIpv6Address = /^(?=[\da-f:.]*:[\da-f:.]*:)[\da-f:.]+$/i;
+const domainAddress = /^(?:[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?\.)+(?:\p{L}{2,}|xn--[a-z\d-]+)\.?(?::\d+)?(?:[/?#]\S*)?$/iu;
+const unsupportedLineScheme = /^(?:javascript|data):|^[a-z][a-z\d+.-]*:\S+$/i;
 const textDelimiter = /[\s<>"'`“”‘’。，、！？；：）】》」』]/;
 const closingBracket = { '(': ')', '[': ']', '{': '}' };
 
-function isUrl(value) {
+function isValidUrl(value) {
   try {
     const url = new URL(value);
     return url.protocol === 'file:' || Boolean(url.hostname);
@@ -14,40 +15,43 @@ function isUrl(value) {
   }
 }
 
-function urlsInText(line) {
+function extractHttpUrls(line) {
   const urls = [];
   const starts = /\bhttps?:\/\//gi;
   for (let match = starts.exec(line); match; match = starts.exec(line)) {
-    const brackets = [];
+    // Keep balanced brackets in URLs while stopping at surrounding Markdown punctuation.
+    const expectedClosers = [];
     let end = starts.lastIndex;
     for (; end < line.length; end++) {
       const char = line[end];
       if (textDelimiter.test(char)) break;
       if (/[,;]/.test(char) && /^https?:\/\//i.test(line.slice(end + 1))) break;
       if (closingBracket[char]) {
-        brackets.push(closingBracket[char]);
-      } else if (/[)\]}]/.test(char) && brackets.pop() !== char) {
+        expectedClosers.push(closingBracket[char]);
+      } else if (/[)\]}]/.test(char) && expectedClosers.pop() !== char) {
         break;
       }
     }
 
     const url = line.slice(match.index, end).replace(/[.,!?;:]+$/, '');
-    if (isUrl(url)) urls.push(url);
+    if (isValidUrl(url)) urls.push(url);
     starts.lastIndex = end;
   }
   return urls;
 }
 
-function parseLine(line) {
-  let url;
-  if (explicitUrl.test(line)) url = line;
-  else if (localHost.test(line)) url = `http://${line}`;
-  else if (bareIpv6.test(line)) url = `http://[${line}]`;
-  else if (domain.test(line)) url = `https://${line}`;
+function addressFromLine(line) {
+  if (wholeLineUrl.test(line)) return line;
+  if (localAddress.test(line)) return `http://${line}`;
+  if (bareIpv6Address.test(line)) return `http://[${line}]`;
+  if (domainAddress.test(line)) return `https://${line}`;
+}
 
-  if (url && isUrl(url)) return [url];
-  if (/^(?:javascript|data):|^[a-z][a-z\d+.-]*:\S+$/i.test(line)) return [];
-  return urlsInText(line);
+function parseLine(line) {
+  const url = addressFromLine(line);
+  if (url && isValidUrl(url)) return [url];
+  if (unsupportedLineScheme.test(line)) return [];
+  return extractHttpUrls(line);
 }
 
 export function parseUrls(text) {
@@ -60,6 +64,7 @@ export function parseUrls(text) {
 
     const found = parseLine(line);
     if (!found.length) skipped++;
+    // Keep duplicates so a copied list can reopen one tab per line.
     urls.push(...found);
   }
 
@@ -72,4 +77,8 @@ export function tabsToText(tabs) {
     .map(tab => tab.url || tab.pendingUrl)
     .filter(Boolean)
     .join('\n');
+}
+
+export function countUrlLines(text) {
+  return text ? text.split('\n').length : 0;
 }

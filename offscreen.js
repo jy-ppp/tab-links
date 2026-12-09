@@ -1,10 +1,10 @@
-const clipboard = document.querySelector('textarea');
-// Offscreen documents only get chrome.runtime, so no chrome.i18n here.
+const clipboardField = document.querySelector('textarea');
 
-chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
-  if (message.type !== 'clipboard-write') return;
+// Offscreen documents only have access to chrome.runtime among extension APIs.
+chrome.runtime.onMessage.addListener(({ type, text }, _sender, sendResponse) => {
+  if (type !== 'clipboard-write') return;
 
-  clipboard.value = message.text;
-  clipboard.select();
+  clipboardField.value = text;
+  clipboardField.select();
   sendResponse(document.execCommand('copy'));
 });

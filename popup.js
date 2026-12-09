@@ -1,50 +1,53 @@
-import { parseUrls, tabsToText } from './urls.js';
+import { countUrlLines, parseUrls, tabsToText } from './urls.js';
 
+const copyFeedbackDurationMs = 1500;
 const openForm = document.querySelector('#open-form');
-const input = document.querySelector('#urls');
-const newWindow = document.querySelector('#new-window');
+const urlInput = document.querySelector('#urls');
+const newWindowCheckbox = document.querySelector('#new-window');
 const openButton = document.querySelector('#open');
-const recognized = document.querySelector('#recognized');
+const recognizedCount = document.querySelector('#recognized');
 const openStatus = document.querySelector('#open-status');
 const copyStatus = document.querySelector('#copy-status');
-const copyButtons = [
-  document.querySelector('#copy-selected'),
-  document.querySelector('#copy-window'),
-  document.querySelector('#copy-all'),
-];
-
-document.documentElement.lang = chrome.i18n.getUILanguage();
-for (const element of document.querySelectorAll('[data-i18n]')) {
-  element.textContent = chrome.i18n.getMessage(element.dataset.i18n);
-}
-input.placeholder = chrome.i18n.getMessage(input.dataset.i18nPlaceholder);
+const copyButtons = {
+  selected: document.querySelector('#copy-selected'),
+  current: document.querySelector('#copy-window'),
+  all: document.querySelector('#copy-all'),
+};
 
 const popupWindow = chrome.windows.getCurrent();
 let opening = false;
-let parsed = parseUrls('');
-let copyRefresh = 0;
+let parsedInput;
+let copyRefreshId = 0;
 
-function updateInput() {
-  parsed = parseUrls(input.value);
-  recognized.textContent = chrome.i18n.getMessage('linksFound', String(parsed.urls.length));
-  openButton.disabled = opening || !input.value.trim();
+function localizePopup() {
+  document.documentElement.lang = chrome.i18n.getUILanguage();
+  for (const element of document.querySelectorAll('[data-i18n]')) {
+    element.textContent = chrome.i18n.getMessage(element.dataset.i18n);
+  }
+  urlInput.placeholder = chrome.i18n.getMessage(urlInput.dataset.i18nPlaceholder);
+}
+
+function updateOpenForm() {
+  parsedInput = parseUrls(urlInput.value);
+  recognizedCount.textContent = chrome.i18n.getMessage('linksFound', String(parsedInput.urls.length));
+  openButton.disabled = opening || !urlInput.value.trim();
 }
 
 async function updateCopyButtons() {
-  const refresh = ++copyRefresh;
+  const refreshId = ++copyRefreshId;
   const [{ id: windowId }, all] = await Promise.all([popupWindow, chrome.tabs.query({})]);
   const current = all.filter(tab => tab.windowId === windowId);
-  const selected = current.filter(tab => tab.highlighted);
-  const scopes = [selected, current, all];
-  if (refresh === copyRefresh) {
-    copyButtons.forEach((button, index) => {
-      const count = String(scopes[index].length);
+  const tabsByScope = { selected: current.filter(tab => tab.highlighted), current, all };
+  // Overlapping queries must not overwrite counts from a newer refresh.
+  if (refreshId === copyRefreshId) {
+    for (const [scope, button] of Object.entries(copyButtons)) {
+      const count = String(tabsByScope[scope].length);
       button.querySelector('.count-value').textContent = count;
       button.setAttribute('aria-label', chrome.i18n.getMessage(button.dataset.i18nCountLabel, count));
       button.disabled = false;
-    });
+    }
   }
-  return scopes;
+  return tabsByScope;
 }
 
 function refreshCopyButtons() {
@@ -53,7 +56,7 @@ function refreshCopyButtons() {
   });
 }
 
-copyButtons.forEach((button, index) => {
+function registerCopyButton(scope, button) {
   const badge = button.querySelector('.count');
   let copiedTimer;
 
@@ -63,20 +66,57 @@ copyButtons.forEach((button, index) => {
     copyStatus.textContent = '';
     let count = null;
     try {
-      const scopes = await updateCopyButtons();
-      const text = tabsToText(scopes[index]);
+      const tabsByScope = await updateCopyButtons();
+      const text = tabsToText(tabsByScope[scope]);
       await navigator.clipboard.writeText(text);
-      count = text ? text.split('\n').length : 0;
+      count = countUrlLines(text);
       copyStatus.textContent = chrome.i18n.getMessage('copiedLinks', String(count));
       badge.classList.add('copied');
       clearTimeout(copiedTimer);
-      copiedTimer = setTimeout(() => badge.classList.remove('copied'), 1500);
+      copiedTimer = setTimeout(() => badge.classList.remove('copied'), copyFeedbackDurationMs);
     } catch {
       copyStatus.textContent = chrome.i18n.getMessage('copyError');
     }
-    chrome.runtime.sendMessage({ type: 'copy-badge', count }).catch(console.error);
+    chrome.runtime.sendMessage({ type: 'copy-badge', count }).catch(error => {
+      console.error('Could not update the copy badge.', error);
+    });
   });
-});
+}
+
+async function openBatch(event) {
+  event.preventDefault();
+  if (openButton.disabled) return;
+
+  const { urls, skipped } = parsedInput;
+  opening = true;
+  urlInput.readOnly = true;
+  newWindowCheckbox.disabled = true;
+  openButton.disabled = true;
+  openStatus.textContent = chrome.i18n.getMessage('openingLinks');
+
+  try {
+    const { id: windowId } = await popupWindow;
+    const { opened, failed } = urls.length
+      ? await chrome.runtime.sendMessage({ type: 'open-tabs', urls, windowId, newWindow: newWindowCheckbox.checked })
+      : { opened: 0, failed: 0 };
+    openStatus.textContent = chrome.i18n.getMessage('openResult', [String(opened), String(skipped + failed)]);
+    urlInput.value = '';
+    refreshCopyButtons();
+  } catch {
+    openStatus.textContent = chrome.i18n.getMessage('openError');
+  } finally {
+    opening = false;
+    urlInput.readOnly = false;
+    newWindowCheckbox.disabled = false;
+    updateOpenForm();
+    urlInput.focus();
+  }
+}
+
+localizePopup();
+for (const [scope, button] of Object.entries(copyButtons)) {
+  registerCopyButton(scope, button);
+}
 
 chrome.tabs.onHighlighted.addListener(refreshCopyButtons);
 chrome.tabs.onCreated.addListener(refreshCopyButtons);
@@ -84,9 +124,9 @@ chrome.tabs.onRemoved.addListener(refreshCopyButtons);
 chrome.tabs.onAttached.addListener(refreshCopyButtons);
 chrome.tabs.onDetached.addListener(refreshCopyButtons);
 
-input.addEventListener('input', () => {
+urlInput.addEventListener('input', () => {
   openStatus.textContent = '';
-  updateInput();
+  updateOpenForm();
 });
 
 openForm.addEventListener('keydown', event => {
@@ -95,37 +135,8 @@ openForm.addEventListener('keydown', event => {
     openForm.requestSubmit();
   }
 });
+openForm.addEventListener('submit', openBatch);
 
-openForm.addEventListener('submit', async event => {
-  event.preventDefault();
-  if (openButton.disabled) return;
-
-  const { urls, skipped } = parsed;
-  opening = true;
-  input.readOnly = true;
-  newWindow.disabled = true;
-  openButton.disabled = true;
-  openStatus.textContent = chrome.i18n.getMessage('openingLinks');
-
-  try {
-    const { id: windowId } = await popupWindow;
-    const { opened, failed } = urls.length
-      ? await chrome.runtime.sendMessage({ type: 'open-tabs', urls, windowId, newWindow: newWindow.checked })
-      : { opened: 0, failed: 0 };
-    openStatus.textContent = chrome.i18n.getMessage('openResult', [String(opened), String(skipped + failed)]);
-    input.value = '';
-    refreshCopyButtons();
-  } catch {
-    openStatus.textContent = chrome.i18n.getMessage('openError');
-  } finally {
-    opening = false;
-    input.readOnly = false;
-    newWindow.disabled = false;
-    updateInput();
-    input.focus();
-  }
-});
-
-updateInput();
+updateOpenForm();
 refreshCopyButtons();
-input.focus();
+urlInput.focus();

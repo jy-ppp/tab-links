@@ -11,27 +11,39 @@
   <main aria-labelledby="extension-heading">
     <h1 id="extension-heading" class="visually-hidden" data-i18n="extensionName"></h1>
     <section aria-labelledby="copy-heading">
-      <h2 id="copy-heading"><span class="heading-title" data-i18n="copyTitle"></span> <span data-i18n="copyHint"></span></h2>
+      <h2 id="copy-heading">
+        <span class="heading-title" data-i18n="copyTitle"></span>
+        <span data-i18n="copyHint"></span>
+      </h2>
       <div class="card copy-controls">
         <button id="copy-selected" type="button" data-i18n-count-label="copySelectedLabel" disabled>
           <span class="copy-label" data-i18n="scopeSelected"></span>
           <span class="count">
             <span class="count-value"></span>
-            <svg class="copy-check" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5 5 9l4.5-6"/></svg>
+            <svg class="copy-check" viewBox="0 0 12 12" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 6.5 5 9l4.5-6"/>
+            </svg>
           </span>
         </button>
         <button id="copy-window" type="button" data-i18n-count-label="copyWindowLabel" disabled>
           <span class="copy-label" data-i18n="scopeWindow"></span>
           <span class="count">
             <span class="count-value"></span>
-            <svg class="copy-check" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5 5 9l4.5-6"/></svg>
+            <svg class="copy-check" viewBox="0 0 12 12" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 6.5 5 9l4.5-6"/>
+            </svg>
           </span>
         </button>
         <button id="copy-all" type="button" data-i18n-count-label="copyAllLabel" disabled>
           <span class="copy-label" data-i18n="scopeAll"></span>
           <span class="count">
             <span class="count-value"></span>
-            <svg class="copy-check" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5 5 9l4.5-6"/></svg>
+            <svg class="copy-check" viewBox="0 0 12 12" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 6.5 5 9l4.5-6"/>
+            </svg>
           </span>
         </button>
       </div>
@@ -39,11 +51,15 @@
     </section>
 
     <section aria-labelledby="open-heading">
-      <h2 id="open-heading"><span class="heading-title" data-i18n="openTitle"></span> <span id="open-hint" data-i18n="openHint"></span></h2>
+      <h2 id="open-heading">
+        <span class="heading-title" data-i18n="openTitle"></span>
+        <span id="open-hint" data-i18n="openHint"></span>
+      </h2>
       <form id="open-form">
         <div class="card">
           <label class="visually-hidden" for="urls" data-i18n="urlLabel"></label>
-          <textarea id="urls" rows="4" aria-describedby="open-hint" data-i18n-placeholder="urlPlaceholder" spellcheck="false" autofocus></textarea>
+          <textarea id="urls" rows="4" aria-describedby="open-hint" data-i18n-placeholder="urlPlaceholder"
+                    spellcheck="false" autofocus></textarea>
           <p id="recognized" role="status" aria-live="polite"></p>
         </div>
         <div class="open-controls">
