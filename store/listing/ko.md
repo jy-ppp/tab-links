@@ -20,6 +20,6 @@
 
 네. 같은 창에서 여러 탭을 선택한 뒤 선택 범위로 복사하세요. HTTP 또는 HTTPS 주소가 섞인 글도 붙여넣을 수 있습니다.
 
-[권한](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/extension/manifest.json) · [개인정보 처리방침](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md) · [복사 및 열기 테스트](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/tests/urls.test.js)
+[권한](https://github.com/jy-ppp/tab-links/blob/main/extension/manifest.json) · [개인정보 처리방침](https://github.com/jy-ppp/tab-links/blob/main/PRIVACY.md) · [복사 및 열기 테스트](https://github.com/jy-ppp/tab-links/blob/main/tests/urls.test.js)
 
-소스 코드는 GitHub에 공개되어 있습니다. https://github.com/jy-ppp/tab-links-copy-open-urls
+소스 코드는 GitHub에 공개되어 있습니다. https://github.com/jy-ppp/tab-links

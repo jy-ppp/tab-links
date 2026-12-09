@@ -20,6 +20,6 @@ Clique no ícone da barra de ferramentas e escolha quais abas incluir. Você rec
 
 Sim. O painel reconhece endereços HTTP e HTTPS em texto comum.
 
-[Permissões](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/extension/manifest.json) · [Privacidade](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md) · [Testes de cópia e abertura](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/tests/urls.test.js)
+[Permissões](https://github.com/jy-ppp/tab-links/blob/main/extension/manifest.json) · [Privacidade](https://github.com/jy-ppp/tab-links/blob/main/PRIVACY.md) · [Testes de cópia e abertura](https://github.com/jy-ppp/tab-links/blob/main/tests/urls.test.js)
 
-O código-fonte está no GitHub. https://github.com/jy-ppp/tab-links-copy-open-urls
+O código-fonte está no GitHub. https://github.com/jy-ppp/tab-links

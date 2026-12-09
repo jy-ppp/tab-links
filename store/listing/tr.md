@@ -20,6 +20,6 @@ Araç çubuğundaki simgeye tıklayıp kapsamı seçin. Sonuçta her satırda bi
 
 Evet. Aynı pencerede birden fazla sekme seçin ve **Seçili sekmeler** seçeneğini kullanın. Panel, metin içindeki HTTP ve HTTPS adreslerini de tanır.
 
-[İzinler](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/extension/manifest.json) · [Gizlilik](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md) · [Kopyalama ve açma testleri](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/tests/urls.test.js)
+[İzinler](https://github.com/jy-ppp/tab-links/blob/main/extension/manifest.json) · [Gizlilik](https://github.com/jy-ppp/tab-links/blob/main/PRIVACY.md) · [Kopyalama ve açma testleri](https://github.com/jy-ppp/tab-links/blob/main/tests/urls.test.js)
 
-Kaynak kodu GitHub’da bulabilirsiniz. https://github.com/jy-ppp/tab-links-copy-open-urls
+Kaynak kodu GitHub’da bulabilirsiniz. https://github.com/jy-ppp/tab-links

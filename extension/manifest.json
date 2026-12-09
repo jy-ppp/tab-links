@@ -5,7 +5,7 @@
   "name": "__MSG_extensionName__",
   "short_name": "__MSG_extensionShortName__",
   "description": "__MSG_extensionDescription__",
-  "homepage_url": "https://github.com/jy-ppp/tab-links-copy-open-urls",
+  "homepage_url": "https://github.com/jy-ppp/tab-links",
   "version": "1.0.0",
   "permissions": ["tabs", "contextMenus", "clipboardWrite", "offscreen"],
   "background": {

@@ -94,7 +94,7 @@ test('manifest 使用短名，保持四项权限和四个无默认键命令', ()
   assert.ok(!Object.hasOwn(manifest, 'host_permissions'));
   assert.ok(!Object.hasOwn(manifest, 'optional_host_permissions'));
   assert.ok(!Object.hasOwn(manifest, 'optional_permissions'));
-  assert.equal(manifest.homepage_url, 'https://github.com/jy-ppp/tab-links-copy-open-urls');
+  assert.equal(manifest.homepage_url, 'https://github.com/jy-ppp/tab-links');
   assert.deepEqual(Object.keys(manifest.commands).sort(), ['_execute_action', 'copy-all', 'copy-selected', 'copy-window']);
   for (const command of Object.values(manifest.commands)) {
     assert.ok(!Object.hasOwn(command, 'suggested_key'));

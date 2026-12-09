@@ -20,6 +20,6 @@ Bấm biểu tượng trên thanh công cụ rồi chọn phạm vi. Kết quả
 
 Có. Ô nhập nhận diện liên kết HTTP và HTTPS trong văn bản.
 
-[Quyền](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/extension/manifest.json) · [Quyền riêng tư](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md) · [Kiểm thử xử lý liên kết](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/tests/urls.test.js)
+[Quyền](https://github.com/jy-ppp/tab-links/blob/main/extension/manifest.json) · [Quyền riêng tư](https://github.com/jy-ppp/tab-links/blob/main/PRIVACY.md) · [Kiểm thử xử lý liên kết](https://github.com/jy-ppp/tab-links/blob/main/tests/urls.test.js)
 
-Mã nguồn có trên GitHub. https://github.com/jy-ppp/tab-links-copy-open-urls
+Mã nguồn có trên GitHub. https://github.com/jy-ppp/tab-links

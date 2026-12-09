@@ -20,6 +20,6 @@
 
 可以。輸入欄可以辨識文字裡的 HTTP 和 HTTPS 連結。
 
-[權限](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/extension/manifest.json) · [隱私權政策](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md) · [解析測試](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/tests/urls.test.js)
+[權限](https://github.com/jy-ppp/tab-links/blob/main/extension/manifest.json) · [隱私權政策](https://github.com/jy-ppp/tab-links/blob/main/PRIVACY.md) · [解析測試](https://github.com/jy-ppp/tab-links/blob/main/tests/urls.test.js)
 
-原始碼在 GitHub。 https://github.com/jy-ppp/tab-links-copy-open-urls
+原始碼在 GitHub。 https://github.com/jy-ppp/tab-links

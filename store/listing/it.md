@@ -20,6 +20,6 @@ Fai clic sull’icona nella barra degli strumenti e scegli l’ambito. Il risult
 
 Sì. Il pannello riconosce gli indirizzi HTTP e HTTPS inclusi in un testo.
 
-[Autorizzazioni](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/extension/manifest.json) · [Privacy](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md) · [Test di copia e apertura](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/tests/urls.test.js)
+[Autorizzazioni](https://github.com/jy-ppp/tab-links/blob/main/extension/manifest.json) · [Privacy](https://github.com/jy-ppp/tab-links/blob/main/PRIVACY.md) · [Test di copia e apertura](https://github.com/jy-ppp/tab-links/blob/main/tests/urls.test.js)
 
-Il codice sorgente è su GitHub. https://github.com/jy-ppp/tab-links-copy-open-urls
+Il codice sorgente è su GitHub. https://github.com/jy-ppp/tab-links

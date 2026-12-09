@@ -20,6 +20,6 @@
 
 一行一个最容易整理。带 HTTP 或 HTTPS 链接的文字和 Markdown 也可以直接粘贴。
 
-[权限](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/extension/manifest.json) · [隐私政策](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md) · [网址测试](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/tests/urls.test.js)
+[权限](https://github.com/jy-ppp/tab-links/blob/main/extension/manifest.json) · [隐私政策](https://github.com/jy-ppp/tab-links/blob/main/PRIVACY.md) · [网址测试](https://github.com/jy-ppp/tab-links/blob/main/tests/urls.test.js)
 
-源码在 GitHub。 https://github.com/jy-ppp/tab-links-copy-open-urls
+源码在 GitHub。 https://github.com/jy-ppp/tab-links

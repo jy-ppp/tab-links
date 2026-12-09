@@ -24,6 +24,6 @@ Yes. Select several tabs in the same window, then choose **Selected tabs**.
 
 Yes. The popup recognizes HTTP and HTTPS addresses in text or Markdown. Repeated entries are kept and opened in input order.
 
-[Permissions](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/extension/manifest.json) · [Privacy](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md) · [Copy and opening tests](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/tests/urls.test.js)
+[Permissions](https://github.com/jy-ppp/tab-links/blob/main/extension/manifest.json) · [Privacy](https://github.com/jy-ppp/tab-links/blob/main/PRIVACY.md) · [Copy and opening tests](https://github.com/jy-ppp/tab-links/blob/main/tests/urls.test.js)
 
-The source code is available on GitHub. https://github.com/jy-ppp/tab-links-copy-open-urls
+The source code is available on GitHub. https://github.com/jy-ppp/tab-links

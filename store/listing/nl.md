@@ -20,6 +20,6 @@ Klik op het pictogram in de werkbalk en kies welke tabbladen je wilt meenemen. H
 
 Ja. Selecteer meerdere tabbladen in hetzelfde venster en kies **Geselecteerde tabbladen**. Het invoerveld herkent ook HTTP- en HTTPS-adressen in tekst.
 
-[Rechten](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/extension/manifest.json) · [Privacy](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md) · [Tests voor kopiëren en openen](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/tests/urls.test.js)
+[Rechten](https://github.com/jy-ppp/tab-links/blob/main/extension/manifest.json) · [Privacy](https://github.com/jy-ppp/tab-links/blob/main/PRIVACY.md) · [Tests voor kopiëren en openen](https://github.com/jy-ppp/tab-links/blob/main/tests/urls.test.js)
 
-De broncode staat op GitHub. https://github.com/jy-ppp/tab-links-copy-open-urls
+De broncode staat op GitHub. https://github.com/jy-ppp/tab-links

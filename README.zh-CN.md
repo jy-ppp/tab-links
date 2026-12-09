@@ -2,7 +2,7 @@
 
 标签链接是一款开源的 Manifest V3 Chrome 扩展，可复制选中的标签页、当前窗口或所有窗口的标签页网址，也能一次打开一批网址，扩展不读取剪贴板，也不联网。
 
-[![GitHub stars](https://img.shields.io/github/stars/jy-ppp/tab-links-copy-open-urls)](https://github.com/jy-ppp/tab-links-copy-open-urls/stargazers) [![License MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE) [![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue)](extension/manifest.json#L2) [![Languages 16](https://img.shields.io/badge/Languages-16-blue)](extension/_locales) [![Permissions 4](https://img.shields.io/badge/Permissions-4-blue)](extension/manifest.json#L9) [![Network requests 0](https://img.shields.io/badge/Network_requests-0-blue)](PRIVACY.md)
+[![GitHub stars](https://img.shields.io/github/stars/jy-ppp/tab-links)](https://github.com/jy-ppp/tab-links/stargazers) [![License MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE) [![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue)](extension/manifest.json#L2) [![Languages 16](https://img.shields.io/badge/Languages-16-blue)](extension/_locales) [![Permissions 4](https://img.shields.io/badge/Permissions-4-blue)](extension/manifest.json#L9) [![Network requests 0](https://img.shields.io/badge/Network_requests-0-blue)](PRIVACY.md)
 
 [Chrome 网上应用店（即将上线）](#安装) · [从源码安装](#安装) · [English](README.md) <!-- CHROME_WEB_STORE_URL -->
 
@@ -19,7 +19,7 @@
 
 ## 安装
 
-在 Chrome 116 或更新版本中加载 `extension/` 目录。 下载并解压[源码仓库](https://github.com/jy-ppp/tab-links-copy-open-urls)。 打开 `chrome://extensions`，开启「开发者模式」，点「加载已解压的扩展程序」，选择含有 [manifest.json](extension/manifest.json) 的目录。
+在 Chrome 116 或更新版本中加载 `extension/` 目录。 下载并解压[源码仓库](https://github.com/jy-ppp/tab-links)。 打开 `chrome://extensions`，开启「开发者模式」，点「加载已解压的扩展程序」，选择含有 [manifest.json](extension/manifest.json) 的目录。
 
 ## 用法
 
@@ -82,7 +82,7 @@ Chrome 负责粘贴，扩展只处理你放进输入框的文字。[弹窗代码
 
 ## 支持
 
-如果标签链接帮你省了时间，欢迎给[仓库点个 star](https://github.com/jy-ppp/tab-links-copy-open-urls)。发现问题可以[提 issue](https://github.com/jy-ppp/tab-links-copy-open-urls/issues)。
+如果标签链接帮你省了时间，欢迎给[仓库点个 star](https://github.com/jy-ppp/tab-links)。发现问题可以[提 issue](https://github.com/jy-ppp/tab-links/issues)。
 
 ## 许可证
 

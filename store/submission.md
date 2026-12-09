@@ -18,8 +18,8 @@ Tab Links helps users move between a set of Chrome tabs and a plain-text list of
 - **Are you using remote code?** No. All extension code runs from the packaged files. The browser navigating to a URL at the user’s request is ordinary page navigation. [Chrome’s remote-code guidance](https://developer.chrome.com/docs/extensions/develop/migrate/remote-hosted-code)
 - **What user data is collected?** None. Leave every data category unchecked, including personally identifiable information, health information, financial and payment information, authentication information, personal communications, location, web history, user activity, and website content. Current tab addresses and manually pasted text are processed on the user’s device. The extension does not collect, transmit, or store them. [Privacy policy](../PRIVACY.md)
 - **Data-use certifications.** Certify that user data is neither sold nor transferred outside approved use cases, used or transferred for purposes unrelated to the single purpose, or used or transferred for creditworthiness or lending. [Dashboard privacy guidance](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy)
-- **Privacy policy URL.** Use the public copy of [PRIVACY.md](../PRIVACY.md) at `https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md`.
-- **Homepage URL.** [GitHub repository](https://github.com/jy-ppp/tab-links-copy-open-urls) as declared in the [manifest](../extension/manifest.json#L7).
+- **Privacy policy URL.** Use the public copy of [PRIVACY.md](../PRIVACY.md) at `https://github.com/jy-ppp/tab-links/blob/main/PRIVACY.md`.
+- **Homepage URL.** [GitHub repository](https://github.com/jy-ppp/tab-links) as declared in the [manifest](../extension/manifest.json#L7).
 
 ## Category and account checklist
 

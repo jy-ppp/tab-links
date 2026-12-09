@@ -20,6 +20,6 @@ Haz clic en el icono de la barra de herramientas y elige qué pestañas incluir.
 
 Sí. El panel detecta direcciones HTTP y HTTPS dentro del texto.
 
-[Permisos](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/extension/manifest.json) · [Privacidad](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md) · [Pruebas de copia y apertura](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/tests/urls.test.js)
+[Permisos](https://github.com/jy-ppp/tab-links/blob/main/extension/manifest.json) · [Privacidad](https://github.com/jy-ppp/tab-links/blob/main/PRIVACY.md) · [Pruebas de copia y apertura](https://github.com/jy-ppp/tab-links/blob/main/tests/urls.test.js)
 
-El código fuente está en GitHub. https://github.com/jy-ppp/tab-links-copy-open-urls
+El código fuente está en GitHub. https://github.com/jy-ppp/tab-links

@@ -2,7 +2,7 @@
 
 Tab Links is an open-source Manifest V3 Chrome extension that copies URLs from selected tabs, the current window, or all windows and opens multiple URLs at once, without reading the clipboard or making network requests.
 
-[![GitHub stars](https://img.shields.io/github/stars/jy-ppp/tab-links-copy-open-urls)](https://github.com/jy-ppp/tab-links-copy-open-urls/stargazers) [![License MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE) [![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue)](extension/manifest.json#L2) [![Languages 16](https://img.shields.io/badge/Languages-16-blue)](extension/_locales) [![Permissions 4](https://img.shields.io/badge/Permissions-4-blue)](extension/manifest.json#L9) [![Network requests 0](https://img.shields.io/badge/Network_requests-0-blue)](PRIVACY.md)
+[![GitHub stars](https://img.shields.io/github/stars/jy-ppp/tab-links)](https://github.com/jy-ppp/tab-links/stargazers) [![License MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE) [![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue)](extension/manifest.json#L2) [![Languages 16](https://img.shields.io/badge/Languages-16-blue)](extension/_locales) [![Permissions 4](https://img.shields.io/badge/Permissions-4-blue)](extension/manifest.json#L9) [![Network requests 0](https://img.shields.io/badge/Network_requests-0-blue)](PRIVACY.md)
 
 [Chrome Web Store (coming soon)](#install) · [Install from source](#install) · [简体中文](README.zh-CN.md) <!-- CHROME_WEB_STORE_URL -->
 
@@ -19,7 +19,7 @@ Tab Links is an open-source Manifest V3 Chrome extension that copies URLs from s
 
 ## Install
 
-Load the `extension/` folder in Chrome 116 or later. Download and extract the [source repository](https://github.com/jy-ppp/tab-links-copy-open-urls). At `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the folder containing [manifest.json](extension/manifest.json).
+Load the `extension/` folder in Chrome 116 or later. Download and extract the [source repository](https://github.com/jy-ppp/tab-links). At `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the folder containing [manifest.json](extension/manifest.json).
 
 ## Use
 
@@ -82,7 +82,7 @@ From the repository root, run `node --test` and use `node tools/package.mjs` to 
 
 ## Support
 
-If Tab Links helps you, please [star the repository](https://github.com/jy-ppp/tab-links-copy-open-urls). To report a problem, [open an issue](https://github.com/jy-ppp/tab-links-copy-open-urls/issues).
+If Tab Links helps you, please [star the repository](https://github.com/jy-ppp/tab-links). To report a problem, [open an issue](https://github.com/jy-ppp/tab-links/issues).
 
 ## License
 

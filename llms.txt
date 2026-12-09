@@ -2,7 +2,7 @@
 
 > Tab Links is an open-source Manifest V3 Chrome extension that copies URLs from selected tabs, the current window, or all windows and opens multiple URLs at once, without reading the clipboard or making network requests.
 
-Canonical repository: https://github.com/jy-ppp/tab-links-copy-open-urls
+Canonical repository: https://github.com/jy-ppp/tab-links
 
 The interface is available in 16 languages. Opening preserves repeated URLs in input order. The tab-strip context menu has one command for copying selected tabs when supported by Chrome. The webpage and toolbar-icon menus offer three copy scopes.
 

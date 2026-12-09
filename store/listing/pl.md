@@ -20,6 +20,6 @@ Kliknij ikonę na pasku narzędzi i wybierz zakres. Każdy adres znajdzie się w
 
 Tak. Zaznacz kilka kart w tym samym oknie i wybierz **Zaznaczone karty**. Panel rozpoznaje również adresy HTTP i HTTPS w tekście.
 
-[Uprawnienia](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/extension/manifest.json) · [Prywatność](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/PRIVACY.md) · [Testy kopiowania i otwierania](https://github.com/jy-ppp/tab-links-copy-open-urls/blob/main/tests/urls.test.js)
+[Uprawnienia](https://github.com/jy-ppp/tab-links/blob/main/extension/manifest.json) · [Prywatność](https://github.com/jy-ppp/tab-links/blob/main/PRIVACY.md) · [Testy kopiowania i otwierania](https://github.com/jy-ppp/tab-links/blob/main/tests/urls.test.js)
 
-Kod źródłowy znajdziesz na GitHubie. https://github.com/jy-ppp/tab-links-copy-open-urls
+Kod źródłowy znajdziesz na GitHubie. https://github.com/jy-ppp/tab-links
