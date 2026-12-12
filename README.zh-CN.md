@@ -4,7 +4,7 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/jy-ppp/tab-links)](https://github.com/jy-ppp/tab-links/stargazers) [![License MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE) [![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue)](extension/manifest.json#L2) [![Languages 16](https://img.shields.io/badge/Languages-16-blue)](extension/_locales) [![Permissions 4](https://img.shields.io/badge/Permissions-4-blue)](extension/manifest.json#L9) [![Network requests 0](https://img.shields.io/badge/Network_requests-0-blue)](PRIVACY.md)
 
-[Chrome 网上应用店（即将上线）](#安装) · [从源码安装](#安装) · [English](README.md) <!-- CHROME_WEB_STORE_URL -->
+[Chrome 网上应用店](https://chromewebstore.google.com/detail/iobnhlkfmoikennopjlmnkkfjengfmbf) · [从源码安装](#从源码安装) · [English](README.md)
 
 ![浅色和深色弹窗均显示选中的标签页（3）、当前窗口（12）和所有窗口（28），以及网址输入框、在新窗口打开复选框和全部打开按钮。](docs/popup.zh-CN.png)
 
@@ -18,6 +18,10 @@
 ![Chrome 标签栏示意图：选中了三个标签页，右键菜单中有「复制选中的标签页链接」命令。](docs/tab-menu.png)
 
 ## 安装
+
+从 [Chrome 网上应用店安装标签链接](https://chromewebstore.google.com/detail/iobnhlkfmoikennopjlmnkkfjengfmbf)。
+
+### 从源码安装
 
 在 Chrome 116 或更新版本中加载 `extension/` 目录。 下载并解压[源码仓库](https://github.com/jy-ppp/tab-links)。 打开 `chrome://extensions`，开启「开发者模式」，点「加载已解压的扩展程序」，选择含有 [manifest.json](extension/manifest.json) 的目录。
 

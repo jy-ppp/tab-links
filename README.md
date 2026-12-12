@@ -4,7 +4,7 @@ Tab Links is an open-source Manifest V3 Chrome extension that copies URLs from s
 
 [![GitHub stars](https://img.shields.io/github/stars/jy-ppp/tab-links)](https://github.com/jy-ppp/tab-links/stargazers) [![License MIT](https://img.shields.io/badge/License-MIT-blue)](LICENSE) [![Manifest V3](https://img.shields.io/badge/Manifest-V3-blue)](extension/manifest.json#L2) [![Languages 16](https://img.shields.io/badge/Languages-16-blue)](extension/_locales) [![Permissions 4](https://img.shields.io/badge/Permissions-4-blue)](extension/manifest.json#L9) [![Network requests 0](https://img.shields.io/badge/Network_requests-0-blue)](PRIVACY.md)
 
-[Chrome Web Store (coming soon)](#install) · [Install from source](#install) · [简体中文](README.zh-CN.md) <!-- CHROME_WEB_STORE_URL -->
+[Chrome Web Store](https://chromewebstore.google.com/detail/iobnhlkfmoikennopjlmnkkfjengfmbf) · [Install from source](#install-from-source) · [简体中文](README.zh-CN.md)
 
 ![Light and dark popups show Selected tabs (3), Current window (12), and All windows (28), plus a URL input, a new-window checkbox, and an Open all button.](docs/popup.png)
 
@@ -18,6 +18,10 @@ Tab Links is an open-source Manifest V3 Chrome extension that copies URLs from s
 ![Illustration of a Chrome tab strip with three selected tabs and a Copy selected tab URLs command in the right-click menu.](docs/tab-menu.png)
 
 ## Install
+
+Install [Tab Links from the Chrome Web Store](https://chromewebstore.google.com/detail/iobnhlkfmoikennopjlmnkkfjengfmbf).
+
+### Install from source
 
 Load the `extension/` folder in Chrome 116 or later. Download and extract the [source repository](https://github.com/jy-ppp/tab-links). At `chrome://extensions`, enable **Developer mode**, click **Load unpacked**, and select the folder containing [manifest.json](extension/manifest.json).
 
